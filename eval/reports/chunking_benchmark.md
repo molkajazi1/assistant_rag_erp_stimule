@@ -1,6 +1,6 @@
 # Chunking strategy benchmark
 
-Status: strategies implemented and spot-checked (Phase 2, 2026-10-26); benchmark not run yet — pending golden dataset (Phase 3) and indexes (Phase 4). See "Implementation notes" below.
+Status: **benchmark run (Phase 4, 2026-11-11).** Recommended decision: hierarchical chunking, by a small margin over record-level (see "Decision"), awaiting the project owner's review. Raw numbers: [chunking_benchmark_results.json](chunking_benchmark_results.json). Retrieved text per question, for review by hand: [chunking_benchmark_retrievals.md](chunking_benchmark_retrievals.md).
 
 ## Objective
 
@@ -41,25 +41,93 @@ Findings to resolve or caveat **before** the benchmark is run:
 
 ## Method
 
-- Same corpus, same embedding model, same retrieval config (hybrid dense+BM25, RRF), same reranker for every candidate — chunking strategy is the only variable.
-- Each candidate indexed separately.
-- Evaluated against the full golden dataset (`eval/golden_dataset/qa_pairs.jsonl`).
+- **Only chunking varies.** Same corpus (1,369 records), same provisional embedding model (`BAAI/bge-small-en-v1.5`, see Phase 5), same retrieval config (hybrid: Chroma dense + BM25, each returning 50 candidates, fused with RRF k=60), no reranker yet (Phase 6).
+- Each strategy is indexed from scratch (Chroma collection rebuilt, BM25 rebuilt) and run against all 20 golden questions.
+- **Ambiguous questions** (q004, q013) are scored on their first turn: the candidate records the assistant needs in order to ask its clarifying question (ARCHITECTURE.md §4c).
+- Run with `docker compose run --rm backend python scripts/benchmark_chunking.py`, inside the backend container against the `chroma` service. **Reproducible:** two full runs give byte-identical results and retrieved text (see finding 6 for what that took).
 
 ## Metrics
 
-- RAGAS: context precision, context recall
-- Retrieval latency
-- Index size / chunk count
+Computed from the golden `expected_source_ids`. They're exact and free, with no LLM involved. RAGAS context precision and recall, which need an LLM judge, come in Phase 9, once there is a generator. A chunk counts as relevant if it contains at least one expected record.
+
+- **Recall:** share of the expected records covered by the retrieved chunks.
+- **Hit:** at least one expected record retrieved (1 or 0).
+- **MRR:** mean of 1 / rank of the first relevant chunk.
+- **Precision:** share of retrieved chunks that are relevant.
+- **Context words:** how much text the generator would have to read. This is the cost side of recall.
+
+Two ways of cutting the ranking:
+- **Top k** (5, 10): the usual view, but **misleading across strategies here**. Ten fixed-size chunks are about 2,000 words, ten record chunks about 150.
+- **Equal word budget** (250, 1,000, 2,000 words): each strategy's hybrid ranking is taken in rank order until the budget is full. **This is the fair comparison**: same amount of text handed to the generator.
+
+Results are broken down by query type (5 questions each), so the types that retrieval alone can't serve don't hide the differences on the ones it can.
 
 ## Results
 
-_Not yet run._
+### Overview
 
-| Strategy | Context precision | Context recall | Latency (p50) | Chunk count |
-|---|---|---|---|---|
-| Fixed-size | — | — | — | — |
-| Record-level | — | — | — | — |
-| Hierarchical | — | — | — | — |
+| Strategy | Chunks | Index build | Search latency (p50) |
+|---|---|---|---|
+| Fixed-size | 54 | 7.2 s | 26.5 ms |
+| Record-level | 1,369 | 14.1 s | 27.7 ms |
+| Hierarchical | 1,369 | 18.1 s | 27.5 ms |
+
+Built on CPU inside the backend container. Latency doesn't separate the strategies.
+
+### Equal word budget (hybrid): the fair comparison
+
+Recall per query type, then hit and MRR over all 20 questions.
+
+| Strategy | Budget | Lookup | Filter | Aggregation | Multi-hop | **All: recall** | Hit | MRR |
+|---|---|---|---|---|---|---|---|---|
+| Fixed-size | 250 words | 0.65 | 0.01 | 0.04 | 0.04 | **0.19** | 0.50 | 0.50 |
+| Record-level | 250 words | 1.00 | 0.18 | 0.28 | 0.36 | **0.46** | 0.85 | 0.73 |
+| Hierarchical | 250 words | 1.00 | 0.13 | 0.26 | 0.32 | **0.43** | 0.80 | 0.68 |
+| Fixed-size | 1,000 words | 0.75 | 0.34 | 0.10 | 0.18 | **0.34** | 0.80 | 0.62 |
+| Record-level | 1,000 words | 1.00 | 0.46 | 0.53 | 0.49 | **0.62** | 0.90 | 0.74 |
+| Hierarchical | 1,000 words | 1.00 | 0.44 | 0.67 | 0.61 | **0.68** | 0.95 | 0.69 |
+| Fixed-size | 2,000 words | 1.00 | 0.69 | 0.20 | 0.27 | **0.54** | 0.90 | 0.64 |
+| Record-level | 2,000 words | 1.00 | 0.67 | 0.82 | 0.62 | **0.78** | 0.95 | 0.74 |
+| Hierarchical | 2,000 words | 1.00 | 0.64 | 0.90 | 0.70 | **0.81** | 0.95 | 0.69 |
+
+### Top k: hybrid vs. dense only vs. BM25 only (all 20 questions)
+
+| Strategy | Mode | Recall@5 | Recall@10 | MRR@10 | Precision@10 | Words@10 |
+|---|---|---|---|---|---|---|
+| Fixed-size | hybrid | 0.341 | 0.540 | 0.637 | 0.285 | 1,996 |
+| Fixed-size | dense | 0.349 | 0.490 | 0.621 | 0.285 | 1,991 |
+| Fixed-size | BM25 | 0.440 | 0.584 | 0.728 | 0.293 | 1,776 |
+| Record-level | hybrid | 0.330 | 0.402 | **0.722** | 0.205 | 146 |
+| Record-level | dense | 0.336 | 0.384 | 0.625 | 0.200 | 145 |
+| Record-level | BM25 | 0.323 | 0.457 | 0.574 | 0.260 | 151 |
+| Hierarchical | hybrid | 0.353 | 0.400 | 0.690 | 0.220 | 174 |
+| Hierarchical | dense | 0.335 | 0.400 | 0.675 | 0.235 | 173 |
+| Hierarchical | BM25 | 0.363 | 0.479 | 0.610 | 0.265 | 181 |
+
+## Findings
+
+1. **At equal k, fixed-size looks best, and that's an artifact.** Its recall@10 (0.54) beats both record strategies (0.40), but only because it reads 13 times more text. At an equal budget it comes last everywhere: 0.34 recall at 1,000 words, against 0.62 and 0.68. Many of its ✅ marks are coincidental. A 200-word chunk holds about six products, so it "contains" an expected product without having been retrieved for it (q006 in the retrievals file).
+2. **Record-level and hierarchical are close, and they trade wins.**
+   - Record-level ranks the first relevant chunk higher: MRR 0.72 against 0.69, and it wins at the tightest budget (250 words).
+   - Hierarchical covers more of the expected records once the budget allows: 0.68 against 0.62 at 1,000 words, 0.81 against 0.78 at 2,000. The gain comes from **aggregation and multi-hop** (0.67 against 0.53, and 0.61 against 0.49, at 1,000 words). That's what its design predicts: line-item chunks carry the order's customer and date, so "Warner sticky notes sold" or "what did Lori Clay order" can match a line item directly.
+   - With 5 questions per type, one question moves a type's score by up to 0.2, and the overall gaps are 1 to 2 questions' worth. **The margin isn't decisive** and needs re-checking on the full golden set (Phase 9).
+3. **Filter questions on numbers or dates can't be answered by retrieval.** q006 ("running low", quantity below threshold), q007 (shipped, not delivered), q008 (due before a date) get **0 recall for both record strategies at top 10**. Neither embeddings nor BM25 evaluate conditions like `quantity_in_stock < reorder_threshold`. The Phase 4 smoke test showed it directly: the embedding ranked an *order* above the chair with 3 in stock against a threshold of 20. **Design consequence for the agent (Phase 7):** these questions need a structured filter tool over the record fields, not semantic search. This matches ARCHITECTURE.md's planner choosing between structured filter, semantic search and aggregation.
+4. **Large aggregations don't fit in any top k.** q015 needs 43 invoices, and q010 needs 18 orders. Top-10 recall is capped by construction, so these are also tool questions (an aggregation over the filtered records), not retrieval questions.
+5. **Hybrid vs. each half.**
+   - **Hybrid gives the best ordering:** MRR 0.722 for record-level, against 0.625 for dense and 0.574 for BM25.
+   - **BM25 alone has the highest raw recall@10** (0.457 against 0.402). RRF lets some dense-only candidates push BM25 finds out of the top 10.
+   - Lookups (exact IDs, names) are solved by every mode on the record strategies (recall 1.0, MRR 1.0).
+   - What the reranker does to this trade-off is Phase 6's question. Weighting RRF toward BM25 is a possible ablation.
+6. **Chroma's default HNSW settings made results non-reproducible. Fixed.** HNSW is an approximate search. With the defaults (low search depth, multi-threaded build), 2 of 20 questions got a different dense ranking on each rebuild, and the benchmark moved between identical runs (record-level recall@10 0.402 one run, 0.386 the next). `ChromaStore` now uses `search_ef` 500, `construction_ef` 500 and a single-threaded build. Rankings are identical across rebuilds and equal to exact brute-force cosine search (checked 20 of 20). This costs nothing measurable at this corpus size.
+7. **Issue #3 shows up in the numbers.** In q019 ("Shawn Arroyo's latest order... how much is the invoice?"), both record strategies retrieve the right order first but never the invoice, because invoice chunks don't name the customer. Multi-hop agent retrieval (Phase 7) or resolving the customer in the invoice template would fix it. That's still an open design decision.
+
+## Caveats
+
+- **Fixed-size changes two variables** (implementation note 1): the boundaries and the text format (raw Pydantic dumps). Its loss can't be attributed to boundaries alone. The decision doesn't depend on that, since fixed-size loses at every budget, but a "templated text cut every 200 words" variant would isolate the boundary effect.
+- **Words, not tokens** (note 2): budgets and chunk sizes are whitespace words.
+- **Sequential ablation:** the chosen strategy is the best *given* `bge-small-en-v1.5` and no reranker. That's not proven optimal under every embedding model and reranker (DevRoadmap Phase 4 advice). Phase 5 re-indexes only the winner.
+- **20 questions:** differences under about 0.05 overall, or 0.2 within a query type, are within one question's worth of noise.
+- **ID-based metrics** measure whether the right records were retrieved, not whether an answer would be correct. Answer quality comes in Phase 9.
 
 ## Possible future ablation: overlap on fixed-size chunking
 
@@ -69,6 +137,9 @@ Worth trying as a follow-up *if* record-level chunking (or the others) doesn't w
 
 ## Decision
 
-_Not yet decided._
+**Recommended: hierarchical chunking.** Awaiting the project owner's review.
 
 **Rationale:**
+- **Fixed-size is out.** It loses at every equal word budget, by 0.27 to 0.34 recall at 1,000 and 2,000 words. Its top-k advantage is an artifact of chunk size (finding 1).
+- **Hierarchical over record-level, by a small margin.** The deciding metric is **recall at a realistic context budget (1,000 to 2,000 words)**, not MRR. A missing record can't be recovered by anything downstream, while ordering is exactly what the Phase 6 reranker exists to fix. Hierarchical leads on recall (0.68 against 0.62, and 0.81 against 0.78), and specifically on the hard types (aggregation and multi-hop), for the reason its design predicts.
+- **The margin is 1 to 2 questions**, so this decision should be re-checked when the golden set grows (Phase 9). If record-level overtakes it there, switching is a config change: the strategy is selected by name.

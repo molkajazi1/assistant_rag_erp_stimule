@@ -2,7 +2,7 @@
 
 > Summary of `ARCHITECTURE.md` and `DevRoadmap.md`.
 > The original files remain the source of truth. This summary is updated when they change.
-> Last synced: 2026-10-30. **Progress:** Phases 0-3 done, Phase 4 (indexing, hybrid retrieval, chunking benchmark) next.
+> Last synced: 2026-11-11. **Progress:** Phases 0-4 done (hybrid retrieval, chunking benchmark: hierarchical recommended), Phase 5 (embedding benchmark) next. The project runs in Docker since Phase 4.
 
 ---
 

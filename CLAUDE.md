@@ -23,6 +23,7 @@ Full architecture and the rationale behind every tech choice is in [ARCHITECTURE
 - **Observability**: Langfuse (self-hosted via docker-compose preferred over cloud tier).
 - **Eval metrics**: RAGAS + a separate LLM-as-judge prompt (Claude, distinct rubric from the generator).
 - **Dependency management**: Poetry (project owner's choice — already knows it well), not uv or plain pip.
+- **Runtime**: Docker, one container per part (`backend`, `chroma` so far; API, frontend, DB, Langfuse added to `docker-compose.yml` as they're built). Run things with `docker compose run --rm backend <command>` (e.g. `pytest`), not in the local Windows `.venv`: PyTorch can't load there (C++ runtime too old). The local `.venv` is only for the editor and ruff. PyTorch comes from the CPU-only index (`pytorch-cpu` source in `pyproject.toml`).
 
 Don't relitigate these without a concrete reason surfaced during implementation (e.g. an eval number that contradicts the assumption). If one changes, update ARCHITECTURE.md's decision table in the same change.
 
@@ -48,7 +49,7 @@ See ARCHITECTURE.md §5 for the full layout. Key paths:
 
 ## Current status
 
-Phases 0 (environment, CI), 1 (synthetic corpus), 2 (chunking: three strategies selectable by name, `loaders.py`) and 3 (seed golden dataset: 20 approved, truth-tested questions in `eval/golden_dataset/qa_pairs.jsonl`) are complete. Next is Phase 4 (indexing, hybrid retrieval, chunking benchmark). Progress is tracked with Status lines and checkboxes in DevRoadmap.md; open chunking findings are in `eval/reports/chunking_benchmark.md`.
+Phases 0 (environment, CI), 1 (synthetic corpus), 2 (chunking: three strategies selectable by name, `loaders.py`), 3 (seed golden dataset: 20 approved, truth-tested questions in `eval/golden_dataset/qa_pairs.jsonl`) and 4 (Chroma + BM25 hybrid retrieval with RRF, Docker stack, chunking benchmark: hierarchical recommended, awaiting owner review) are complete. Next is Phase 5 (embedding benchmark). After the backend and its benchmarks, the backend becomes a FastAPI service (moved up from Phase 14). Progress is tracked with Status lines and checkboxes in DevRoadmap.md; open chunking findings are in `eval/reports/chunking_benchmark.md`.
 
 Golden answers follow the **clarify-first rule** (ARCHITECTURE.md §4c): an ambiguous question gets a short explanation plus a clarifying question with at most 3 example options, then a second turn. Every golden entry must have a verifier in `tests/eval/test_golden_answers.py` that recomputes its answer from the corpus; don't hand-write an expected answer without one. Check git log / project structure for what's actually been built before trusting this note, which can go stale.
 

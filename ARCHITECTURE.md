@@ -1,6 +1,6 @@
 # Architecture
 
-Status: decisions locked; implementation in progress (Phases 0-3 done, Phase 4 next, see DevRoadmap.md). Sections §4b and §4c were added during implementation. Revisit only if implementation reveals a wrong assumption below — update this file when that happens, don't let it drift out of sync with the code.
+Status: decisions locked; implementation in progress (Phases 0-4 done, Phase 5 next, see DevRoadmap.md). Sections §4b and §4c were added during implementation. Revisit only if implementation reveals a wrong assumption below — update this file when that happens, don't let it drift out of sync with the code.
 
 ## 1. Goals recap
 
@@ -29,6 +29,7 @@ A result without numbers behind it does not satisfy this project's definition of
 | Observability | Langfuse (self-hosted via `docker-compose`, or free cloud tier) | Native LangChain/LangGraph integration matters here since the agent is built on LangGraph — traces of the plan → retrieve → re-plan loop are the debugging tool, not a nice-to-have. Langfuse also gives prompt versioning and dataset management, which doubles as the home for the golden dataset. Arize Phoenix is an equally valid swap (stronger embedding-drift visualization) if Langfuse's setup proves friction-heavy. |
 | Guardrails | Custom, not a framework | Two lightweight checks: (1) input — regex + small classifier prompt to catch prompt injection and requests for another customer's data (multi-tenant leakage is the realistic ERP risk, not generic toxicity); (2) output — a groundedness check against retrieved context, refusing/"I don't know"-ing ungrounded answers. Kept custom rather than pulling in Guardrails AI / NeMo Guardrails so the mechanism is transparent and directly tied to the eval report's before/after numbers. |
 | Red teaming | Small curated adversarial set + LLM-judge grading | Prompt injection attempts, cross-customer data exfiltration attempts, out-of-corpus questions (hallucination bait). Not a full `garak` run — scoped to what's realistic for a single-tenant-per-query ERP assistant. |
+| Runtime environment | Docker, one container per part, orchestrated with docker-compose *(added 2026-11-11)* | Everything runs in Linux containers: `backend` (the Python pipeline, later the FastAPI app) and `chroma` (Chroma server) today, then the API, frontend, database and Langfuse as they're built. Same OS as CI, so "works on my machine" drift (a Windows C++ runtime too old for current PyTorch, Faker's platform-dependent dates) can't reach the results. Tests still run outside compose too: the vector store falls back to an embedded, on-disk Chroma when `CHROMA_HOST` isn't set, which CI uses. |
 | Dependency management | Poetry | Already mastered by the project owner — no tooling-learning overhead on top of everything else. Poetry 2.0+ supports standard PEP 621 `pyproject.toml`, so the old "non-standard format" objection no longer applies. |
 
 ## 3. Pipeline
@@ -133,6 +134,8 @@ assistant-rag-erp-simule/
 ├── CLAUDE.md
 ├── pyproject.toml            # Poetry-managed
 ├── poetry.lock
+├── Dockerfile                # backend image (Python 3.11, CPU-only PyTorch)
+├── docker-compose.yml        # one service per part: backend, chroma, then more
 ├── .env.example
 ├── data/
 │   ├── raw/                  # Faker-generated ERP exports
@@ -164,6 +167,6 @@ assistant-rag-erp-simule/
 ## 6. Open items to resolve during implementation
 
 - ~~Exact golden dataset size and query-type taxonomy~~ **Settled for the seed set (Phase 3):** 20 entries, an equal 5 per type (lookup / filter / aggregation / multi-hop), plus an `ambiguous` flag for clarify-first entries (§4c). The full size (75-150) is set in Phase 9.
-- Whether the BM25 index is rebuilt per chunking-strategy comparison or only for the final chosen strategy (rebuilding for all keeps the ablation fair; decide once corpus size is known).
+- ~~Whether the BM25 index is rebuilt per chunking-strategy comparison or only for the final chosen strategy~~ **Settled (Phase 4):** rebuilt for every strategy, along with its Chroma collection. It takes seconds at this corpus size, and it keeps the ablation fair.
 - Langfuse self-host (docker-compose) vs. free cloud tier — self-host is more reproducible for reviewers, cloud tier is faster to set up. Default to self-host unless it proves to be friction during setup.
 - How the "live" mode refreshes the indexes (§4b): what triggers it (on-demand API endpoint vs. schedule) and how new/changed records are simulated. Decide in Phase 14.

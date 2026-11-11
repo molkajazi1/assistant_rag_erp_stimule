@@ -22,7 +22,7 @@ A step-by-step path from pre-development to a deployed, quantified RAG demo. Thi
 | **CI (test-gated)** | Unit + integration suite runs on every PR | Phase 4 onward, matures through the project | Grows with the test suite; no big-bang CI rewrite needed if started early. |
 | **CI (eval-gated)** | PR fails if RAGAS/golden-dataset scores regress past a threshold | Phase 12 | The differentiated CI/CD story for a RAG project — needs the eval harness to exist first. |
 | **Optimization** | Latency/cost tuning: caching, batching, async I/O, index tuning, prompt trimming | Phase 13, *after* correctness is measured | Optimizing before you can measure correctness risks optimizing the wrong thing, or worse, hiding a bug behind a cache. |
-| **Containerization (Docker)** | Packaging the app + Chroma + Langfuse for reproducible local/remote runs | Phase 14 | Only worth doing once there's a full pipeline to package, not per-component. |
+| **Containerization (Docker)** | One container per part of the project (backend, vector store, then API, frontend, database, Langfuse), all in one `docker-compose.yml` that grows as each part is built | Phase 4 onward *(moved up from Phase 14, 2026-11-11)* | Originally deferred to Phase 14. Moved to Phase 4 by the project owner's decision when PyTorch couldn't load on the Windows dev machine (its C++ runtime was older than recent PyTorch builds need): running in a Linux container removes that whole class of problem and matches CI's OS. |
 | **CD (deployment)** | Getting a running instance reachable outside your machine | Phase 15 | Last, deliberately — a deploy target decided too early constrains earlier choices for no benefit. |
 | **Guardrails / red teaming** | Input/output safety checks, adversarial test set | Phases 8, 10 | After generation exists (nothing to guard before there's an output), before the eval harness closes (red team results feed the before/after report). |
 | **Time & data freshness** | A fixed `as_of` date for evaluation (frozen corpus); the real date plus index updates for the product (live data) — see ARCHITECTURE.md §4b | Phase 1 (corpus), Phase 7 (agent), Phase 14 (live mode) | Determinism is needed from the very first benchmark; liveness only matters once there's a product to demo. |
@@ -142,15 +142,18 @@ A step-by-step path from pre-development to a deployed, quantified RAG demo. Thi
 
 ## Phase 4 — Indexing, hybrid retrieval, and the chunking benchmark
 
+**Status:** ✅ Done (2026-11-11), decision awaiting the project owner's review. Recommended: hierarchical chunking, by a small margin over record-level; fixed-size loses at every equal context budget. Results, findings and caveats in [eval/reports/chunking_benchmark.md](eval/reports/chunking_benchmark.md).
+
 **Goal:** A working Chroma + BM25 hybrid retriever, and the first real benchmark result: which chunking strategy wins.
 
 **Tasks:**
-- `src/erp_rag/indexing/vectorstore.py` — Chroma wrapper **as a class** (holds the persistent client connection, see the code-style note above), persist to `data/processed/`; `src/erp_rag/indexing/sparse_index.py` — BM25 via `rank_bm25`.
-- `src/erp_rag/retrieval/hybrid_retriever.py` — RRF fusion of dense + sparse results.
-- Pick a **scratch embedding model** (e.g. `bge-small-en-v1.5`) purely as a fixed baseline to run the chunking benchmark with — this is not the final embedding choice (that's Phase 5), just a stand-in so chunking can be isolated as the one variable.
-- Run all three chunking strategies through the golden dataset (Phase 3), fill in `eval/reports/chunking_benchmark.md` with real numbers, record the decision.
+- [x] `src/erp_rag/indexing/vectorstore.py` — Chroma wrapper **as a class** (holds the persistent client connection, see the code-style note above), persist to `data/processed/`; `src/erp_rag/indexing/sparse_index.py` — BM25 via `rank_bm25`. *(Chroma runs as its own `chroma` service in docker-compose; the class talks to it over HTTP when `CHROMA_HOST` is set, and stays embedded on disk otherwise, which is what the tests use. HNSW tuned for exact, reproducible search. BM25 tokenizer keeps record IDs and decimals whole.)*
+- [x] `src/erp_rag/retrieval/hybrid_retriever.py` — RRF fusion of dense + sparse results. *(k=60, 50 candidates per retriever.)*
+- [x] Pick a **scratch embedding model** (e.g. `bge-small-en-v1.5`) purely as a fixed baseline to run the chunking benchmark with — this is not the final embedding choice (that's Phase 5), just a stand-in so chunking can be isolated as the one variable. *(`bge-small-en-v1.5`, marked provisional in `indexing/embeddings.py`.)*
+- [x] Run all three chunking strategies through the golden dataset (Phase 3), fill in `eval/reports/chunking_benchmark.md` with real numbers, record the decision. *(`scripts/benchmark_chunking.py`: hybrid, dense-only and BM25-only, at top k and at equal word budgets, per query type. Strategy chosen by CLI flag in `scripts/build_index.py`.)*
+- [x] *(Added)* Docker: `Dockerfile` (backend) and `docker-compose.yml` (backend + chroma); all tests and benchmarks run in the container.
 
-**Tests to add (integration):**
+**Tests to add (integration):** *(done: 147 tests pass in the container)*
 - Build a tiny fixture index (5–10 known records) and assert a known query retrieves the known-correct chunk — this is the first integration test, and it should stay in the suite permanently as a smoke test for "is retrieval fundamentally working."
 - RRF fusion: given two known ranked lists, assert the fused ranking matches hand-computed expectations (this one's a unit test on the fusion math specifically, separate from the retrieval integration test).
 
@@ -349,6 +352,8 @@ A step-by-step path from pre-development to a deployed, quantified RAG demo. Thi
 ## Phase 14 — Local demo packaging
 
 **Goal:** `docker-compose up` gets a stranger (or a reviewer) from zero to a working chat experience against the full pipeline, locally — served through a real HTTP API, not an in-process script.
+
+**Moved earlier (project owner's decision, 2026-11-11):** Docker started in Phase 4 (backend + Chroma containers), and the backend becomes a FastAPI service once the backend and its benchmarks are done, rather than waiting for this phase. What stays here is the demo packaging around it: the UI container, Langfuse, live mode and the one-command demo.
 
 **Decided (updated from the original "Streamlit direct-call" default): we're building a public API with FastAPI.** This formalizes the service-layer, UI-agnostic function design already used for indexing/retrieval/generation (see Phase 7-9 discussion) — those functions were written so *any* consumer could call them identically, and the consumer we're committing to is a real HTTP API, not just an in-process Streamlit call.
 

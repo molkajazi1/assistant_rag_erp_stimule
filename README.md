@@ -6,7 +6,7 @@ A measurable project: beyond the RAG pipeline itself (chunking, hybrid search, r
 
 ## Status
 
-In development. Phases 0 (environment, CI), 1 (synthetic corpus), 2 (chunking strategies) and 3 (seed golden dataset, 20 truth-tested questions) are complete; Phase 4 (indexing, hybrid retrieval, chunking benchmark) is next. See [DevRoadmap.md](DevRoadmap.md) for the full phased plan.
+In development. Phases 0 (environment, CI), 1 (synthetic corpus), 2 (chunking strategies), 3 (seed golden dataset, 20 truth-tested questions) and 4 (hybrid retrieval, chunking benchmark) are complete; Phase 5 (embedding model benchmark) is next. See [DevRoadmap.md](DevRoadmap.md) for the full phased plan.
 
 ## Stack
 
@@ -15,7 +15,20 @@ In development. Phases 0 (environment, CI), 1 (synthetic corpus), 2 (chunking st
 - **Generation**: Claude (Anthropic API), via a swappable provider abstraction.
 - **Evaluation**: golden dataset, RAGAS automated metrics, LLM-as-judge, red teaming, custom guardrails.
 - **Observability**: Langfuse.
-- **Tooling**: Python, Poetry for dependency management.
+- **Tooling**: Python, Poetry for dependency management, Docker (one container per part, via docker-compose).
+
+## Running it
+
+Everything runs in Docker, so the only requirement is Docker itself.
+
+```bash
+docker compose build                                                  # build the backend image
+docker compose run --rm backend pytest                                # run the test suite
+docker compose run --rm backend python scripts/benchmark_chunking.py  # chunking benchmark
+docker compose down                                                   # stop the stack
+```
+
+The stack today: `backend` (the Python pipeline) and `chroma` (the vector store). More services join `docker-compose.yml` as the project grows.
 
 Full rationale for each choice: [ARCHITECTURE.md](ARCHITECTURE.md).
 
@@ -31,3 +44,4 @@ This project is built in collaboration with [Claude Code](https://claude.com/cla
 | 2026-10-26 | Phase 0/1 leftovers: `ruff format --check` in CI, `workflow_dispatch`, CI pinned to Python 3.11, `.env.example`. Found and fixed a clock dependency in the corpus generators | The corpus changed depending on the day it was built (Faker `"today"`, `datetime.now()`), which would have silently invalidated golden dataset answers. Fixed with a fixed `CORPUS_REFERENCE_DATE` / `as_of` input and a freezegun test; rebuild verified byte-identical. Led to ARCHITECTURE.md §4b: frozen data for evaluation, live data and the real date for the product |
 | 2026-10-26 (cont.) | Phase 2 completed: `loaders.py` (CSV back to validated records), strategy selection by name, manual spot check. Phase 1 follow-up: consistent order lifecycle. Phase 3 started: 20-question golden draft with schema and truth tests | Spot check found order and invoice statuses contradicting each other (63 cancelled orders invoiced), fixed before writing any golden answer. Equal split across query types; questions rewritten in natural language ("Warner sticky notes") at the owner's request. Truth tests verified by planting wrong answers, which exposed and fixed a too-weak check |
 | 2026-10-30 | Clarify-first rule for ambiguous questions applied to the golden dataset (2-turn entries) and documented (ARCHITECTURE.md §4c); golden dataset approved, Phase 3 closed; docs resynced with the project state; architecture diagram translated to English | Owner's rule: for an ambiguous question, explain briefly and ask a clarifying question with a few example options *before* retrieving details, which keeps retrieved context small (2 candidate records instead of 18 for "Lee") |
+| 2026-11-11 | Phase 4: Chroma vector store, BM25 index with an ID-preserving tokenizer, RRF hybrid retriever, retrieval metrics, unit and integration tests; chunking benchmark run (hybrid, dense-only, BM25-only, per query type). Moved the project to Docker (backend + Chroma containers) | PyTorch couldn't load on Windows (C++ runtime older than recent builds need), so everything now runs in Linux containers, like CI. Comparing strategies at equal top k was misleading (10 fixed-size chunks = 13x the text of 10 record chunks); an equal word-budget comparison reversed the ranking. Chroma's default HNSW settings made results change between identical runs; tuned to exact, byte-reproducible search. Found that numeric and date filters ("running low") can't be served by retrieval at all, so the agent needs a structured filter tool |

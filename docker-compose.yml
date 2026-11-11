@@ -1,0 +1,53 @@
+# The project's stack: one container per part. Services are added here as each part
+# is built (API, frontend, database, Langfuse...).
+#
+#   docker compose build                                        # build the images
+#   docker compose run --rm backend pytest                      # run the test suite
+#   docker compose run --rm backend python scripts/benchmark_chunking.py
+#   docker compose up notebook                                  # Jupyter on http://localhost:8888
+#   docker compose down                                         # stop the stack
+
+# Shared by every service that runs the Python pipeline.
+x-pipeline: &pipeline
+  environment:
+    CHROMA_HOST: chroma              # the vector store service below
+    CHROMA_PORT: "8000"
+  volumes:
+    - .:/app                          # live source: edits apply without rebuilding
+    - hf-cache:/cache/huggingface     # embedding models, downloaded once
+  depends_on:
+    chroma:
+      condition: service_healthy
+
+services:
+  backend:
+    <<: *pipeline
+    build:
+      context: .
+      target: backend
+    image: erp-rag-backend
+
+  notebook:
+    <<: *pipeline
+    build:
+      context: .
+      target: notebook
+    image: erp-rag-notebook
+    ports:
+      - "127.0.0.1:8888:8888"         # this machine only: the server has no login token
+
+  chroma:
+    image: chromadb/chroma:1.5.9      # same version as the chromadb client in poetry.lock
+    volumes:
+      - chroma-data:/data             # collections survive container restarts
+    ports:
+      - "8000:8000"                   # reachable from Windows too (localhost:8000)
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/8000' || exit 1"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+volumes:
+  hf-cache:
+  chroma-data:

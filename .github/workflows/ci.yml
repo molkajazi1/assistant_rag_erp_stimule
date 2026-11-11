@@ -18,16 +18,20 @@ jobs:
       - run: poetry run ruff check .       # 5. the lint check (likely bugs)
       - run: poetry run ruff format --check .  # 6. the format check (layout only, changes nothing)
 
-  test:                           # JOB: runs the unit tests (separate runner from the lint job)
+  test:                           # JOB: runs unit, data-validation and integration tests (separate runner from lint)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - uses: actions/cache@v4             # keep the embedding model between runs instead of re-downloading it
+        with:
+          path: ~/.cache/huggingface
+          key: hf-models-bge-small-en-v1.5
       - run: pipx install poetry
       - run: poetry install
-      - run: poetry run pytest             # the unit tests
+      - run: poetry run pytest             # all tests, incl. the retrieval integration test (real model)
 
 # Why 2 separate jobs (lint + test) instead of one job with 2 steps:
 # - By default, jobs run in PARALLEL (unlike steps within the same job,
