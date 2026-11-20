@@ -78,4 +78,5 @@ services:
 volumes:
   hf-cache:
     name: erp-rag-hf-cache            # one model cache for every worktree
+    # (in a worktree, compose warns this volume "was created for project ...": expected, harmless)
   chroma-data:

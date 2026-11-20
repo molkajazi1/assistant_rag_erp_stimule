@@ -49,6 +49,11 @@ torch = {source = "pytorch-cpu"}
 [tool.ruff]
 line-length = 100
 
+[tool.ruff.lint]
+# Files mounted from Windows into the Docker containers all look executable to Linux,
+# so "executable without a shebang" fires on every file there. Meaningless here.
+ignore = ["EXE002"]
+
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"

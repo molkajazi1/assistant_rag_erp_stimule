@@ -24,7 +24,7 @@ Phase 5 and 6 (embedding and reranker benchmarks) are deferred until after the P
    Every dependency the POC needs is already in the lock file and the Docker image. If you believe a shared file must change, **stop and tell the project owner** what and why. The main session applies shared changes, and updates the docs when your branch is merged. Put anything the docs should say in your PR description.
 3. **Run everything in Docker**, from your worktree folder:
    - `docker compose run --rm backend pytest` (all tests; add `tests/<your folder>` to run yours)
-   - `.venv/Scripts/ruff.exe check . && .venv/Scripts/ruff.exe format --check .` (or `docker compose run --rm backend ruff check .`)
+   - `docker compose run --rm backend sh -c "ruff check . && ruff format --check ."` (worktrees have no local `.venv`)
 
    Each worktree gets its own containers and Chroma data. The embedding model cache is shared. If you start long-running services (`api`, `ui`, `notebook`), set different `API_PORT` / `UI_PORT` / `NOTEBOOK_PORT` in that worktree's `.env` so two stacks can run side by side.
 4. **Project rules still apply:**
@@ -35,10 +35,10 @@ Phase 5 and 6 (embedding and reranker benchmarks) are deferred until after the P
    - English, no em dashes.
 5. **Deliver:**
    - commit with `/commit` (secret scan included);
-   - push your branch;
-   - open a PR to `main` with `gh pr create`, its description listing what was built, the test results, any doc notes, and anything left open.
+   - push your branch with `/push` (`git push -u origin <branch>` for the first push);
+   - report back the pull-request link GitHub prints on the first push, with a ready-to-paste PR description: what was built, the test results, any doc notes, and anything left open. (The GitHub CLI isn't installed here, so the project owner opens the PR from that link.)
 
-   **Don't merge it yourself:** the project owner reviews and merges.
+   **Don't merge anything yourself:** the project owner reviews and merges.
 
 ## The contract between tracks
 
