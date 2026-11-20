@@ -1,16 +1,25 @@
 # The project's stack: one container per part. Services are added here as each part
-# is built (API, frontend, database, Langfuse...).
+# is built (database, Langfuse...).
 #
 #   docker compose build                                        # build the images
 #   docker compose run --rm backend pytest                      # run the test suite
 #   docker compose run --rm backend python scripts/benchmark_chunking.py
+#   docker compose up api ui                                    # API on :8080 (/docs), UI on :8501
 #   docker compose up notebook                                  # Jupyter on http://localhost:8888
 #   docker compose down                                         # stop the stack
+#
+# Host ports come from .env (API_PORT, UI_PORT, NOTEBOOK_PORT), so several git worktrees
+# can run their own stack side by side. Each folder gets its own containers and Chroma
+# data; the embedding model cache is shared.
 
 # Shared by every service that runs the Python pipeline.
 x-pipeline: &pipeline
+  image: erp-rag-backend
+  env_file:
+    - path: .env                      # ANTHROPIC_API_KEY etc. (gitignored, optional)
+      required: false
   environment:
-    CHROMA_HOST: chroma              # the vector store service below
+    CHROMA_HOST: chroma               # the vector store service below
     CHROMA_PORT: "8000"
   volumes:
     - .:/app                          # live source: edits apply without rebuilding
@@ -25,7 +34,26 @@ services:
     build:
       context: .
       target: backend
-    image: erp-rag-backend
+
+  api:
+    <<: *pipeline
+    command: ["uvicorn", "erp_rag.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8000"
+
+  ui:
+    build:
+      context: .
+      target: ui
+    image: erp-rag-ui
+    environment:
+      API_URL: http://api:8000
+    volumes:
+      - ./ui:/app/ui                  # live source for the Streamlit app
+    ports:
+      - "127.0.0.1:${UI_PORT:-8501}:8501"
+    depends_on:
+      - api
 
   notebook:
     <<: *pipeline
@@ -34,14 +62,13 @@ services:
       target: notebook
     image: erp-rag-notebook
     ports:
-      - "127.0.0.1:8888:8888"         # this machine only: the server has no login token
+      - "127.0.0.1:${NOTEBOOK_PORT:-8888}:8888"   # this machine only: no login token
 
   chroma:
     image: chromadb/chroma:1.5.9      # same version as the chromadb client in poetry.lock
     volumes:
       - chroma-data:/data             # collections survive container restarts
-    ports:
-      - "8000:8000"                   # reachable from Windows too (localhost:8000)
+    # No published port: only the containers above talk to it, over the compose network.
     healthcheck:
       test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/8000' || exit 1"]
       interval: 2s
@@ -50,4 +77,5 @@ services:
 
 volumes:
   hf-cache:
+    name: erp-rag-hf-cache            # one model cache for every worktree
   chroma-data:

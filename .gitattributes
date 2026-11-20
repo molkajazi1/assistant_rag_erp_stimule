@@ -1,0 +1,6 @@
+# Docker files keep Unix line endings in every checkout (worktrees included): a CRLF
+# Dockerfile can break line continuations inside the Linux build.
+Dockerfile text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sh text eol=lf

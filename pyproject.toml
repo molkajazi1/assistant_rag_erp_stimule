@@ -13,7 +13,11 @@ dependencies = [
     "rank-bm25 (>=0.2.2,<0.3.0)",
     "torch (>=2.15.0,<3.0.0)",
     "sentence-transformers (>=6.2.0,<7.0.0)",
-    "chromadb (>=1.5.9,<2.0.0)"
+    "chromadb (>=1.5.9,<2.0.0)",
+    "fastapi (>=0.165.0,<0.166.0)",
+    "uvicorn (>=0.54.0,<0.55.0)",
+    "langgraph (>=1.2.24,<2.0.0)",
+    "langchain-anthropic (>=1.7.12,<2.0.0)"
 ]
 
 [tool.poetry]
@@ -24,7 +28,15 @@ ruff = "^0.16.8"
 pytest = "^9.1.1"
 ipykernel = "^7.4.0"
 freezegun = "^1.5.5"
+httpx = "^0.28.1"
 
+# UI container only (docker compose service `ui`): installed with --with ui, never in the backend.
+[tool.poetry.group.ui]
+optional = true
+
+[tool.poetry.group.ui.dependencies]
+streamlit = "^1.67.0"
+httpx = "^0.28.1"
 
 [[tool.poetry.source]]
 name = "pytorch-cpu"

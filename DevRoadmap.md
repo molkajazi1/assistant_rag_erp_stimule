@@ -30,6 +30,25 @@ A step-by-step path from pre-development to a deployed, quantified RAG demo. Thi
 
 ---
 
+## POC fast track (started 2026-11-20)
+
+**Status:** in progress. The project owner chose to deliver a proof of concept before the remaining benchmarks: a chat UI, a FastAPI service, an agent combining hybrid retrieval with structured filter and aggregation tools, and Claude-written answers with citations, scored on the 20 golden questions.
+
+The work runs as **parallel Claude Code sessions in git worktrees** (one track, branch and folder each). Plan, rules and briefs are in [docs/poc/](docs/poc/README.md).
+
+- [x] Shared prerequisites on `main`:
+  - POC dependencies (FastAPI, uvicorn, LangGraph, langchain-anthropic, httpx; Streamlit in an optional `ui` group);
+  - `api` and `ui` compose services, configurable host ports, a shared model cache;
+  - the `answer_query()` contract in `src/erp_rag/agent/pipeline.py`.
+- [ ] Track A, generation: provider abstraction, grounded answer prompt with clarify-first, `scripts/ask.py` (Phase 8 generation, pulled forward).
+- [ ] Track B, structured tools: filters, aggregations, joins and name resolution over the records (Phase 7's tools, pulled forward).
+- [ ] Track C, API + UI: FastAPI `/health` and `/query`, Streamlit chat (Phase 14's API and UI, pulled forward).
+- [ ] Track D, integration (after A to C are merged): a LangGraph agent behind `answer_query()`, and a first answer-level eval on the 20 golden questions.
+
+Phases 5 and 6 (embedding and reranker benchmarks) are deferred until after the POC. The dynamic cutoff from the chunking report belongs to Phase 6.
+
+---
+
 ## Phase 0 — Environment, Git/GitHub, and hands-on CI
 
 **Status:** ✅ Done (2026-10-26). Remaining by hand: click "Run workflow" once in the Actions tab (kata step 5).

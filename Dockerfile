@@ -1,5 +1,5 @@
-# Backend image: the Python pipeline (corpus, indexing, retrieval, eval), and later
-# the FastAPI app. Linux, like CI, so the same dependency versions run everywhere.
+# Backend image: the Python pipeline (corpus, indexing, retrieval, agent, eval), also
+# used by the `api` service to serve it with FastAPI. Linux, like CI, so the same dependency versions run everywhere.
 FROM python:3.11-slim AS backend
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -32,3 +32,13 @@ FROM backend AS notebook
 RUN pip install "jupyterlab>=4.4,<5" "pandas>=2.2,<3"
 CMD ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root", \
      "--IdentityProvider.token=", "--ServerApp.root_dir=/app"]
+
+# UI image: the Streamlit chat front end only. It talks to the `api` service over HTTP
+# and never imports the pipeline, so it carries none of the backend's dependencies.
+FROM python:3.11-slim AS ui
+ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1     PIP_NO_CACHE_DIR=1     POETRY_VIRTUALENVS_CREATE=false     POETRY_NO_INTERACTION=1
+RUN pip install "poetry==2.0.1"
+WORKDIR /app
+COPY pyproject.toml poetry.lock README.md ./
+RUN poetry install --only ui --no-root --no-cache
+CMD ["streamlit", "run", "ui/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
