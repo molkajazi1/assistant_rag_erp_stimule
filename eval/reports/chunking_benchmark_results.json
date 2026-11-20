@@ -5,44 +5,133 @@
   "strategies": {
     "fixed_size": {
       "chunks": 54,
-      "index_build_seconds": 7.2,
-      "hybrid_latency_p50_ms": 26.5,
+      "index_build_seconds": 5.9,
+      "hybrid_latency_p50_ms": 19.1,
       "modes": {
         "hybrid": {
+          "@1": {
+            "lookup": {
+              "recall": 0.65,
+              "hit": 0.8,
+              "reciprocal_rank": 0.8,
+              "chunk_precision": 0.8,
+              "record_precision": 0.05063492063492063,
+              "context_words": 200.0
+            },
+            "all": {
+              "recall": 0.18561617968594712,
+              "hit": 0.5,
+              "reciprocal_rank": 0.5,
+              "chunk_precision": 0.5,
+              "record_precision": 0.02969880215569871,
+              "context_words": 200.0
+            },
+            "filter": {
+              "recall": 0.01111111111111111,
+              "hit": 0.2,
+              "reciprocal_rank": 0.2,
+              "chunk_precision": 0.2,
+              "record_precision": 0.006896551724137931,
+              "context_words": 200.0
+            },
+            "aggregation": {
+              "recall": 0.03802027429934406,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.6,
+              "record_precision": 0.04221611721611722,
+              "context_words": 200.0
+            },
+            "multi-hop": {
+              "recall": 0.043333333333333335,
+              "hit": 0.4,
+              "reciprocal_rank": 0.4,
+              "chunk_precision": 0.4,
+              "record_precision": 0.019047619047619046,
+              "context_words": 200.0
+            }
+          },
+          "@3": {
+            "lookup": {
+              "recall": 0.7,
+              "hit": 0.8,
+              "reciprocal_rank": 0.8,
+              "chunk_precision": 0.39999999999999997,
+              "record_precision": 0.023245322454735463,
+              "context_words": 600.0
+            },
+            "all": {
+              "recall": 0.24915687026152145,
+              "hit": 0.7,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.3166666666666666,
+              "record_precision": 0.01721617228973161,
+              "context_words": 595.7
+            },
+            "filter": {
+              "recall": 0.12857142857142856,
+              "hit": 0.8,
+              "reciprocal_rank": 0.5,
+              "chunk_precision": 0.3333333333333333,
+              "record_precision": 0.015863391589828045,
+              "context_words": 600.0
+            },
+            "aggregation": {
+              "recall": 0.05805605247465713,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.3333333333333333,
+              "record_precision": 0.020002122241086585,
+              "context_words": 600.0
+            },
+            "multi-hop": {
+              "recall": 0.11000000000000001,
+              "hit": 0.6,
+              "reciprocal_rank": 0.5,
+              "chunk_precision": 0.2,
+              "record_precision": 0.009753852873276346,
+              "context_words": 582.8
+            }
+          },
           "@5": {
             "lookup": {
               "recall": 0.75,
               "hit": 0.8,
               "reciprocal_rank": 0.8,
-              "precision": 0.31999999999999995,
+              "chunk_precision": 0.31999999999999995,
+              "record_precision": 0.017622686492251707,
               "context_words": 1000.0
             },
             "all": {
               "recall": 0.34105253919207407,
               "hit": 0.8,
               "reciprocal_rank": 0.6224999999999999,
-              "precision": 0.31,
+              "chunk_precision": 0.31,
+              "record_precision": 0.017035901249338098,
               "context_words": 995.7
             },
             "filter": {
               "recall": 0.3412698412698413,
               "hit": 1.0,
               "reciprocal_rank": 0.55,
-              "precision": 0.44000000000000006,
+              "chunk_precision": 0.44000000000000006,
+              "record_precision": 0.023595595879133346,
               "context_words": 1000.0
             },
             "aggregation": {
               "recall": 0.09627364883178836,
               "hit": 0.8,
               "reciprocal_rank": 0.64,
-              "precision": 0.32,
+              "chunk_precision": 0.32,
+              "record_precision": 0.018266226075954926,
               "context_words": 1000.0
             },
             "multi-hop": {
               "recall": 0.17666666666666667,
               "hit": 0.6,
               "reciprocal_rank": 0.5,
-              "precision": 0.16,
+              "chunk_precision": 0.16,
+              "record_precision": 0.00865909655001241,
               "context_words": 982.8
             }
           },
@@ -51,74 +140,168 @@
               "recall": 1.0,
               "hit": 1.0,
               "reciprocal_rank": 0.825,
-              "precision": 0.24000000000000005,
+              "chunk_precision": 0.24000000000000005,
+              "record_precision": 0.011925847830480747,
               "context_words": 2000.0
             },
             "all": {
               "recall": 0.5401007842286912,
               "hit": 0.9,
               "reciprocal_rank": 0.6370833333333332,
-              "precision": 0.285,
+              "chunk_precision": 0.285,
+              "record_precision": 0.019429959370345248,
               "context_words": 1995.7
             },
             "filter": {
               "recall": 0.6944444444444444,
               "hit": 1.0,
               "reciprocal_rank": 0.55,
-              "precision": 0.44000000000000006,
+              "chunk_precision": 0.44000000000000006,
+              "record_precision": 0.025770162865343137,
               "context_words": 2000.0
             },
             "aggregation": {
               "recall": 0.1977535642651922,
               "hit": 0.8,
               "reciprocal_rank": 0.64,
-              "precision": 0.27999999999999997,
+              "chunk_precision": 0.27999999999999997,
+              "record_precision": 0.027484986491241016,
               "context_words": 2000.0
             },
             "multi-hop": {
               "recall": 0.2682051282051282,
               "hit": 0.8,
               "reciprocal_rank": 0.5333333333333334,
-              "precision": 0.18,
+              "chunk_precision": 0.18,
+              "record_precision": 0.01253884029431609,
               "context_words": 1982.8
             }
           }
         },
         "dense": {
+          "@1": {
+            "lookup": {
+              "recall": 0.425,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.6,
+              "record_precision": 0.030158730158730156,
+              "context_words": 200.0
+            },
+            "all": {
+              "recall": 0.14487005565493938,
+              "hit": 0.5,
+              "reciprocal_rank": 0.5,
+              "chunk_precision": 0.5,
+              "record_precision": 0.025740468822365376,
+              "context_words": 200.0
+            },
+            "filter": {
+              "recall": 0.04444444444444444,
+              "hit": 0.4,
+              "reciprocal_rank": 0.4,
+              "chunk_precision": 0.4,
+              "record_precision": 0.020229885057471263,
+              "context_words": 200.0
+            },
+            "aggregation": {
+              "recall": 0.03336911150864639,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.6,
+              "record_precision": 0.030549450549450553,
+              "context_words": 200.0
+            },
+            "multi-hop": {
+              "recall": 0.07666666666666666,
+              "hit": 0.4,
+              "reciprocal_rank": 0.4,
+              "chunk_precision": 0.4,
+              "record_precision": 0.022023809523809522,
+              "context_words": 200.0
+            }
+          },
+          "@3": {
+            "lookup": {
+              "recall": 0.7,
+              "hit": 0.8,
+              "reciprocal_rank": 0.7,
+              "chunk_precision": 0.39999999999999997,
+              "record_precision": 0.022960692473710794,
+              "context_words": 600.0
+            },
+            "all": {
+              "recall": 0.27228809949740185,
+              "hit": 0.65,
+              "reciprocal_rank": 0.5666666666666667,
+              "chunk_precision": 0.35,
+              "record_precision": 0.022743909485695612,
+              "context_words": 600.0
+            },
+            "filter": {
+              "recall": 0.24047619047619045,
+              "hit": 0.8,
+              "reciprocal_rank": 0.5666666666666667,
+              "chunk_precision": 0.4666666666666666,
+              "record_precision": 0.026179756425730026,
+              "context_words": 600.0
+            },
+            "aggregation": {
+              "recall": 0.07200954084675015,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.4,
+              "record_precision": 0.034683447749809304,
+              "context_words": 600.0
+            },
+            "multi-hop": {
+              "recall": 0.07666666666666666,
+              "hit": 0.4,
+              "reciprocal_rank": 0.4,
+              "chunk_precision": 0.13333333333333333,
+              "record_precision": 0.007151741293532338,
+              "context_words": 600.0
+            }
+          },
           "@5": {
             "lookup": {
               "recall": 0.75,
               "hit": 0.8,
               "reciprocal_rank": 0.7,
-              "precision": 0.31999999999999995,
+              "chunk_precision": 0.31999999999999995,
+              "record_precision": 0.017489276924879876,
               "context_words": 1000.0
             },
             "all": {
               "recall": 0.3488342923226644,
               "hit": 0.85,
               "reciprocal_rank": 0.6141666666666667,
-              "precision": 0.32000000000000006,
+              "chunk_precision": 0.32000000000000006,
+              "record_precision": 0.023340159686708595,
               "context_words": 995.7
             },
             "filter": {
               "recall": 0.3412698412698413,
               "hit": 1.0,
               "reciprocal_rank": 0.6066666666666667,
-              "precision": 0.44000000000000006,
+              "chunk_precision": 0.44000000000000006,
+              "record_precision": 0.023091416740891296,
               "context_words": 1000.0
             },
             "aggregation": {
               "recall": 0.12740066135414974,
               "hit": 0.8,
               "reciprocal_rank": 0.65,
-              "precision": 0.36,
+              "chunk_precision": 0.36,
+              "record_precision": 0.04385565692169466,
               "context_words": 1000.0
             },
             "multi-hop": {
               "recall": 0.17666666666666667,
               "hit": 0.8,
               "reciprocal_rank": 0.5,
-              "precision": 0.16,
+              "chunk_precision": 0.16,
+              "record_precision": 0.008924288159368538,
               "context_words": 982.8
             }
           },
@@ -127,74 +310,168 @@
               "recall": 0.8,
               "hit": 0.8,
               "reciprocal_rank": 0.7,
-              "precision": 0.22000000000000003,
+              "chunk_precision": 0.22000000000000003,
+              "record_precision": 0.010465663874079717,
               "context_words": 2000.0
             },
             "all": {
               "recall": 0.49026476753220943,
               "hit": 0.9,
               "reciprocal_rank": 0.6213095238095239,
-              "precision": 0.285,
+              "chunk_precision": 0.285,
+              "record_precision": 0.02039969463679227,
               "context_words": 1991.4
             },
             "filter": {
               "recall": 0.6277777777777778,
               "hit": 1.0,
               "reciprocal_rank": 0.6066666666666667,
-              "precision": 0.38,
+              "chunk_precision": 0.38,
+              "record_precision": 0.02009132367625473,
               "context_words": 2000.0
             },
             "aggregation": {
               "recall": 0.26251206158182905,
               "hit": 0.8,
               "reciprocal_rank": 0.65,
-              "precision": 0.38,
+              "chunk_precision": 0.38,
+              "record_precision": 0.03990720211379032,
               "context_words": 1982.8
             },
             "multi-hop": {
               "recall": 0.27076923076923076,
               "hit": 1.0,
               "reciprocal_rank": 0.5285714285714286,
-              "precision": 0.16,
+              "chunk_precision": 0.16,
+              "record_precision": 0.011134588883044296,
               "context_words": 1982.8
             }
           }
         },
         "sparse": {
+          "@1": {
+            "lookup": {
+              "recall": 0.85,
+              "hit": 1.0,
+              "reciprocal_rank": 1.0,
+              "chunk_precision": 1.0,
+              "record_precision": 0.06313492063492063,
+              "context_words": 200.0
+            },
+            "all": {
+              "recall": 0.26668220668220666,
+              "hit": 0.65,
+              "reciprocal_rank": 0.65,
+              "chunk_precision": 0.65,
+              "record_precision": 0.04460578529657479,
+              "context_words": 200.0
+            },
+            "filter": {
+              "recall": 0.04444444444444444,
+              "hit": 0.2,
+              "reciprocal_rank": 0.2,
+              "chunk_precision": 0.2,
+              "record_precision": 0.04444444444444444,
+              "context_words": 200.0
+            },
+            "aggregation": {
+              "recall": 0.0468997668997669,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.6,
+              "record_precision": 0.031161236424394317,
+              "context_words": 200.0
+            },
+            "multi-hop": {
+              "recall": 0.12538461538461537,
+              "hit": 0.8,
+              "reciprocal_rank": 0.8,
+              "chunk_precision": 0.8,
+              "record_precision": 0.03968253968253968,
+              "context_words": 200.0
+            }
+          },
+          "@3": {
+            "lookup": {
+              "recall": 0.9,
+              "hit": 1.0,
+              "reciprocal_rank": 1.0,
+              "chunk_precision": 0.4666666666666667,
+              "record_precision": 0.027894006262199556,
+              "context_words": 600.0
+            },
+            "all": {
+              "recall": 0.3333030858030858,
+              "hit": 0.7,
+              "reciprocal_rank": 0.675,
+              "chunk_precision": 0.36666666666666664,
+              "record_precision": 0.0220047392540577,
+              "context_words": 600.0
+            },
+            "filter": {
+              "recall": 0.1634920634920635,
+              "hit": 0.4,
+              "reciprocal_rank": 0.3,
+              "chunk_precision": 0.3333333333333333,
+              "record_precision": 0.028181818181818186,
+              "context_words": 600.0
+            },
+            "aggregation": {
+              "recall": 0.06228438228438229,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.26666666666666666,
+              "record_precision": 0.013016046586303556,
+              "context_words": 600.0
+            },
+            "multi-hop": {
+              "recall": 0.20743589743589746,
+              "hit": 0.8,
+              "reciprocal_rank": 0.8,
+              "chunk_precision": 0.39999999999999997,
+              "record_precision": 0.018927085985909513,
+              "context_words": 600.0
+            }
+          },
           "@5": {
             "lookup": {
               "recall": 0.95,
               "hit": 1.0,
               "reciprocal_rank": 1.0,
-              "precision": 0.38666666666666666,
+              "chunk_precision": 0.38666666666666666,
+              "record_precision": 0.022116517469458644,
               "context_words": 920.0
             },
             "all": {
               "recall": 0.44032384282384285,
               "hit": 0.9,
               "reciprocal_rank": 0.7224999999999999,
-              "precision": 0.3366666666666668,
+              "chunk_precision": 0.3366666666666668,
+              "record_precision": 0.019276039394500726,
               "context_words": 980.0
             },
             "filter": {
               "recall": 0.3595238095238095,
               "hit": 0.8,
               "reciprocal_rank": 0.4,
-              "precision": 0.44000000000000006,
+              "chunk_precision": 0.44000000000000006,
+              "record_precision": 0.029035792945567386,
               "context_words": 1000.0
             },
             "aggregation": {
               "recall": 0.1622843822843823,
               "hit": 0.8,
               "reciprocal_rank": 0.64,
-              "precision": 0.2,
+              "chunk_precision": 0.2,
+              "record_precision": 0.009902554961378492,
               "context_words": 1000.0
             },
             "multi-hop": {
               "recall": 0.2894871794871795,
               "hit": 1.0,
               "reciprocal_rank": 0.85,
-              "precision": 0.32,
+              "chunk_precision": 0.32,
+              "record_precision": 0.01604929220159838,
               "context_words": 1000.0
             }
           },
@@ -203,35 +480,40 @@
               "recall": 1.0,
               "hit": 1.0,
               "reciprocal_rank": 1.0,
-              "precision": 0.3244444444444444,
+              "chunk_precision": 0.3244444444444444,
+              "record_precision": 0.016576083074145924,
               "context_words": 1480.0
             },
             "all": {
               "recall": 0.5837747330189191,
               "hit": 0.95,
               "reciprocal_rank": 0.7280555555555555,
-              "precision": 0.29277777777777775,
+              "chunk_precision": 0.29277777777777775,
+              "record_precision": 0.017518287409173418,
               "context_words": 1775.7
             },
             "filter": {
               "recall": 0.6333333333333333,
               "hit": 0.8,
               "reciprocal_rank": 0.4,
-              "precision": 0.4,
+              "chunk_precision": 0.4,
+              "record_precision": 0.0237534079494906,
               "context_words": 2000.0
             },
             "aggregation": {
               "recall": 0.3102271372038814,
               "hit": 1.0,
               "reciprocal_rank": 0.6622222222222223,
-              "precision": 0.2,
+              "chunk_precision": 0.2,
+              "record_precision": 0.014944751883414788,
               "context_words": 1800.0
             },
             "multi-hop": {
               "recall": 0.3915384615384615,
               "hit": 1.0,
               "reciprocal_rank": 0.85,
-              "precision": 0.24666666666666667,
+              "chunk_precision": 0.24666666666666667,
+              "record_precision": 0.014798906729642364,
               "context_words": 1822.8
             }
           }
@@ -243,35 +525,40 @@
             "recall": 0.65,
             "hit": 0.8,
             "reciprocal_rank": 0.8,
-            "precision": 0.8,
+            "chunk_precision": 0.8,
+            "record_precision": 0.05063492063492063,
             "context_words": 200.0
           },
           "all": {
             "recall": 0.18561617968594712,
             "hit": 0.5,
             "reciprocal_rank": 0.5,
-            "precision": 0.5,
+            "chunk_precision": 0.5,
+            "record_precision": 0.02969880215569871,
             "context_words": 200.0
           },
           "filter": {
             "recall": 0.01111111111111111,
             "hit": 0.2,
             "reciprocal_rank": 0.2,
-            "precision": 0.2,
+            "chunk_precision": 0.2,
+            "record_precision": 0.006896551724137931,
             "context_words": 200.0
           },
           "aggregation": {
             "recall": 0.03802027429934406,
             "hit": 0.6,
             "reciprocal_rank": 0.6,
-            "precision": 0.6,
+            "chunk_precision": 0.6,
+            "record_precision": 0.04221611721611722,
             "context_words": 200.0
           },
           "multi-hop": {
             "recall": 0.043333333333333335,
             "hit": 0.4,
             "reciprocal_rank": 0.4,
-            "precision": 0.4,
+            "chunk_precision": 0.4,
+            "record_precision": 0.019047619047619046,
             "context_words": 200.0
           }
         },
@@ -280,35 +567,40 @@
             "recall": 0.75,
             "hit": 0.8,
             "reciprocal_rank": 0.8,
-            "precision": 0.31999999999999995,
+            "chunk_precision": 0.31999999999999995,
+            "record_precision": 0.017622686492251707,
             "context_words": 1000.0
           },
           "all": {
             "recall": 0.34105253919207407,
             "hit": 0.8,
             "reciprocal_rank": 0.6224999999999999,
-            "precision": 0.31,
+            "chunk_precision": 0.31,
+            "record_precision": 0.017035901249338098,
             "context_words": 995.7
           },
           "filter": {
             "recall": 0.3412698412698413,
             "hit": 1.0,
             "reciprocal_rank": 0.55,
-            "precision": 0.44000000000000006,
+            "chunk_precision": 0.44000000000000006,
+            "record_precision": 0.023595595879133346,
             "context_words": 1000.0
           },
           "aggregation": {
             "recall": 0.09627364883178836,
             "hit": 0.8,
             "reciprocal_rank": 0.64,
-            "precision": 0.32,
+            "chunk_precision": 0.32,
+            "record_precision": 0.018266226075954926,
             "context_words": 1000.0
           },
           "multi-hop": {
             "recall": 0.17666666666666667,
             "hit": 0.6,
             "reciprocal_rank": 0.5,
-            "precision": 0.16,
+            "chunk_precision": 0.16,
+            "record_precision": 0.00865909655001241,
             "context_words": 982.8
           }
         },
@@ -317,155 +609,240 @@
             "recall": 1.0,
             "hit": 1.0,
             "reciprocal_rank": 0.825,
-            "precision": 0.24000000000000005,
+            "chunk_precision": 0.24000000000000005,
+            "record_precision": 0.011925847830480747,
             "context_words": 2000.0
           },
           "all": {
             "recall": 0.5401007842286912,
             "hit": 0.9,
             "reciprocal_rank": 0.6370833333333332,
-            "precision": 0.285,
+            "chunk_precision": 0.285,
+            "record_precision": 0.019429959370345248,
             "context_words": 1995.7
           },
           "filter": {
             "recall": 0.6944444444444444,
             "hit": 1.0,
             "reciprocal_rank": 0.55,
-            "precision": 0.44000000000000006,
+            "chunk_precision": 0.44000000000000006,
+            "record_precision": 0.025770162865343137,
             "context_words": 2000.0
           },
           "aggregation": {
             "recall": 0.1977535642651922,
             "hit": 0.8,
             "reciprocal_rank": 0.64,
-            "precision": 0.27999999999999997,
+            "chunk_precision": 0.27999999999999997,
+            "record_precision": 0.027484986491241016,
             "context_words": 2000.0
           },
           "multi-hop": {
             "recall": 0.2682051282051282,
             "hit": 0.8,
             "reciprocal_rank": 0.5333333333333334,
-            "precision": 0.18,
+            "chunk_precision": 0.18,
+            "record_precision": 0.01253884029431609,
             "context_words": 1982.8
           }
         }
       },
       "per_question_hybrid": {
         "q001": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.0,
+          "rr@3": 0.0,
           "recall@5": 0.0,
           "rr@5": 0.0,
           "recall@10": 1.0,
           "rr@10": 0.125
         },
         "q002": {
+          "recall@1": 1.0,
+          "rr@1": 1.0,
+          "recall@3": 1.0,
+          "rr@3": 1.0,
           "recall@5": 1.0,
           "rr@5": 1.0,
           "recall@10": 1.0,
           "rr@10": 1.0
         },
         "q003": {
+          "recall@1": 1.0,
+          "rr@1": 1.0,
+          "recall@3": 1.0,
+          "rr@3": 1.0,
           "recall@5": 1.0,
           "rr@5": 1.0,
           "recall@10": 1.0,
           "rr@10": 1.0
         },
         "q004": {
+          "recall@1": 0.25,
+          "rr@1": 1.0,
+          "recall@3": 0.5,
+          "rr@3": 1.0,
           "recall@5": 0.75,
           "rr@5": 1.0,
           "recall@10": 1.0,
           "rr@10": 1.0
         },
         "q005": {
+          "recall@1": 1.0,
+          "rr@1": 1.0,
+          "recall@3": 1.0,
+          "rr@3": 1.0,
           "recall@5": 1.0,
           "rr@5": 1.0,
           "recall@10": 1.0,
           "rr@10": 1.0
         },
         "q006": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.14285714285714285,
+          "rr@3": 0.5,
           "recall@5": 0.42857142857142855,
           "rr@5": 0.5,
           "recall@10": 1.0,
           "rr@10": 0.5
         },
         "q007": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.08333333333333333,
+          "rr@3": 0.5,
           "recall@5": 0.25,
           "rr@5": 0.5,
           "recall@10": 0.5,
           "rr@10": 0.5
         },
         "q008": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.0,
+          "rr@3": 0.0,
           "recall@5": 0.25,
           "rr@5": 0.25,
           "recall@10": 0.25,
           "rr@10": 0.25
         },
         "q009": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.25,
+          "rr@3": 0.5,
           "recall@5": 0.5,
           "rr@5": 0.5,
           "recall@10": 1.0,
           "rr@10": 0.5
         },
         "q010": {
+          "recall@1": 0.05555555555555555,
+          "rr@1": 1.0,
+          "recall@3": 0.16666666666666666,
+          "rr@3": 1.0,
           "recall@5": 0.2777777777777778,
           "rr@5": 1.0,
           "recall@10": 0.7222222222222222,
           "rr@10": 1.0
         },
         "q011": {
+          "recall@1": 0.07692307692307693,
+          "rr@1": 1.0,
+          "recall@3": 0.15384615384615385,
+          "rr@3": 1.0,
           "recall@5": 0.23076923076923078,
           "rr@5": 1.0,
           "recall@10": 0.23076923076923078,
           "rr@10": 1.0
         },
         "q012": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.0,
+          "rr@3": 0.0,
           "recall@5": 0.09090909090909091,
           "rr@5": 0.2,
           "recall@10": 0.2727272727272727,
           "rr@10": 0.2
         },
         "q013": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.0,
+          "rr@3": 0.0,
           "recall@5": 0.0,
           "rr@5": 0.0,
           "recall@10": 0.0,
           "rr@10": 0.0
         },
         "q014": {
+          "recall@1": 0.06666666666666667,
+          "rr@1": 1.0,
+          "recall@3": 0.06666666666666667,
+          "rr@3": 1.0,
           "recall@5": 0.06666666666666667,
           "rr@5": 1.0,
           "recall@10": 0.06666666666666667,
           "rr@10": 1.0
         },
         "q015": {
+          "recall@1": 0.046511627906976744,
+          "rr@1": 1.0,
+          "recall@3": 0.06976744186046512,
+          "rr@3": 1.0,
           "recall@5": 0.09302325581395349,
           "rr@5": 1.0,
           "recall@10": 0.4186046511627907,
           "rr@10": 1.0
         },
         "q016": {
+          "recall@1": 0.16666666666666666,
+          "rr@1": 1.0,
+          "recall@3": 0.16666666666666666,
+          "rr@3": 1.0,
           "recall@5": 0.5,
           "rr@5": 1.0,
           "recall@10": 0.5,
           "rr@10": 1.0
         },
         "q017": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.0,
+          "rr@3": 0.0,
           "recall@5": 0.0,
           "rr@5": 0.0,
           "recall@10": 0.0,
           "rr@10": 0.0
         },
         "q018": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.0,
+          "rr@3": 0.0,
           "recall@5": 0.0,
           "rr@5": 0.0,
           "recall@10": 0.3076923076923077,
           "rr@10": 0.16666666666666666
         },
         "q019": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.3333333333333333,
+          "rr@3": 0.5,
           "recall@5": 0.3333333333333333,
           "rr@5": 0.5,
           "recall@10": 0.3333333333333333,
           "rr@10": 0.5
         },
         "q020": {
+          "recall@1": 0.05,
+          "rr@1": 1.0,
+          "recall@3": 0.05,
+          "rr@3": 1.0,
           "recall@5": 0.05,
           "rr@5": 1.0,
           "recall@10": 0.2,
@@ -475,44 +852,133 @@
     },
     "record_level": {
       "chunks": 1369,
-      "index_build_seconds": 14.1,
-      "hybrid_latency_p50_ms": 27.7,
+      "index_build_seconds": 11.4,
+      "hybrid_latency_p50_ms": 22.5,
       "modes": {
         "hybrid": {
+          "@1": {
+            "lookup": {
+              "recall": 0.825,
+              "hit": 1.0,
+              "reciprocal_rank": 1.0,
+              "chunk_precision": 1.0,
+              "record_precision": 1.0,
+              "context_words": 16.6
+            },
+            "all": {
+              "recall": 0.26121620950109314,
+              "hit": 0.7,
+              "reciprocal_rank": 0.7,
+              "chunk_precision": 0.7,
+              "record_precision": 0.7,
+              "context_words": 15.8
+            },
+            "filter": {
+              "recall": 0.061111111111111116,
+              "hit": 0.4,
+              "reciprocal_rank": 0.4,
+              "chunk_precision": 0.4,
+              "record_precision": 0.4,
+              "context_words": 16.0
+            },
+            "aggregation": {
+              "recall": 0.03336911150864639,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.6,
+              "record_precision": 0.6,
+              "context_words": 15.0
+            },
+            "multi-hop": {
+              "recall": 0.12538461538461537,
+              "hit": 0.8,
+              "reciprocal_rank": 0.8,
+              "chunk_precision": 0.8,
+              "record_precision": 0.8,
+              "context_words": 15.6
+            }
+          },
+          "@3": {
+            "lookup": {
+              "recall": 0.875,
+              "hit": 1.0,
+              "reciprocal_rank": 1.0,
+              "chunk_precision": 0.4666666666666667,
+              "record_precision": 0.4666666666666667,
+              "context_words": 47.4
+            },
+            "all": {
+              "recall": 0.30576749155237526,
+              "hit": 0.75,
+              "reciprocal_rank": 0.7166666666666667,
+              "chunk_precision": 0.3499999999999999,
+              "record_precision": 0.3499999999999999,
+              "context_words": 44.4
+            },
+            "filter": {
+              "recall": 0.061111111111111116,
+              "hit": 0.4,
+              "reciprocal_rank": 0.4,
+              "chunk_precision": 0.13333333333333333,
+              "record_precision": 0.13333333333333333,
+              "context_words": 46.2
+            },
+            "aggregation": {
+              "recall": 0.06413834227787715,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.3333333333333333,
+              "record_precision": 0.3333333333333333,
+              "context_words": 42.2
+            },
+            "multi-hop": {
+              "recall": 0.22282051282051282,
+              "hit": 1.0,
+              "reciprocal_rank": 0.8666666666666666,
+              "chunk_precision": 0.4666666666666666,
+              "record_precision": 0.4666666666666666,
+              "context_words": 41.8
+            }
+          },
           "@5": {
             "lookup": {
               "recall": 0.925,
               "hit": 1.0,
               "reciprocal_rank": 1.0,
-              "precision": 0.36,
+              "chunk_precision": 0.36,
+              "record_precision": 0.36,
               "context_words": 79.4
             },
             "all": {
               "recall": 0.32980595309083677,
               "hit": 0.75,
               "reciprocal_rank": 0.7166666666666667,
-              "precision": 0.26000000000000006,
+              "chunk_precision": 0.26000000000000006,
+              "record_precision": 0.26000000000000006,
               "context_words": 72.7
             },
             "filter": {
               "recall": 0.061111111111111116,
               "hit": 0.4,
               "reciprocal_rank": 0.4,
-              "precision": 0.08,
+              "chunk_precision": 0.08,
+              "record_precision": 0.08,
               "context_words": 72.6
             },
             "aggregation": {
               "recall": 0.09490757304710792,
               "hit": 0.6,
               "reciprocal_rank": 0.6,
-              "precision": 0.27999999999999997,
+              "chunk_precision": 0.27999999999999997,
+              "record_precision": 0.27999999999999997,
               "context_words": 69.4
             },
             "multi-hop": {
               "recall": 0.2382051282051282,
               "hit": 1.0,
               "reciprocal_rank": 0.8666666666666666,
-              "precision": 0.32,
+              "chunk_precision": 0.32,
+              "record_precision": 0.32,
               "context_words": 69.4
             }
           },
@@ -521,74 +987,168 @@
               "recall": 1.0,
               "hit": 1.0,
               "reciprocal_rank": 1.0,
-              "precision": 0.24000000000000005,
+              "chunk_precision": 0.24000000000000005,
+              "record_precision": 0.24000000000000005,
               "context_words": 158.8
             },
             "all": {
               "recall": 0.40248174951663324,
               "hit": 0.8,
               "reciprocal_rank": 0.7216666666666667,
-              "precision": 0.205,
+              "chunk_precision": 0.205,
+              "record_precision": 0.205,
               "context_words": 146.3
             },
             "filter": {
               "recall": 0.12222222222222223,
               "hit": 0.4,
               "reciprocal_rank": 0.4,
-              "precision": 0.08,
+              "chunk_precision": 0.08,
+              "record_precision": 0.08,
               "context_words": 147.6
             },
             "aggregation": {
               "recall": 0.20334580148533637,
               "hit": 0.8,
               "reciprocal_rank": 0.62,
-              "precision": 0.28,
+              "chunk_precision": 0.28,
+              "record_precision": 0.28,
               "context_words": 138.2
             },
             "multi-hop": {
               "recall": 0.28435897435897434,
               "hit": 1.0,
               "reciprocal_rank": 0.8666666666666666,
-              "precision": 0.21999999999999997,
+              "chunk_precision": 0.21999999999999997,
+              "record_precision": 0.21999999999999997,
               "context_words": 140.6
             }
           }
         },
         "dense": {
+          "@1": {
+            "lookup": {
+              "recall": 0.425,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.6,
+              "record_precision": 0.6,
+              "context_words": 16.4
+            },
+            "all": {
+              "recall": 0.15010509838998215,
+              "hit": 0.5,
+              "reciprocal_rank": 0.5,
+              "chunk_precision": 0.5,
+              "record_precision": 0.5,
+              "context_words": 14.65
+            },
+            "filter": {
+              "recall": 0.05,
+              "hit": 0.2,
+              "reciprocal_rank": 0.2,
+              "chunk_precision": 0.2,
+              "record_precision": 0.2,
+              "context_words": 13.0
+            },
+            "aggregation": {
+              "recall": 0.03336911150864639,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.6,
+              "record_precision": 0.6,
+              "context_words": 15.0
+            },
+            "multi-hop": {
+              "recall": 0.09205128205128205,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.6,
+              "record_precision": 0.6,
+              "context_words": 14.2
+            }
+          },
+          "@3": {
+            "lookup": {
+              "recall": 0.875,
+              "hit": 1.0,
+              "reciprocal_rank": 0.8,
+              "chunk_precision": 0.4666666666666667,
+              "record_precision": 0.4666666666666667,
+              "context_words": 49.8
+            },
+            "all": {
+              "recall": 0.308545269330153,
+              "hit": 0.75,
+              "reciprocal_rank": 0.625,
+              "chunk_precision": 0.3666666666666666,
+              "record_precision": 0.3666666666666666,
+              "context_words": 44.4
+            },
+            "filter": {
+              "recall": 0.07222222222222222,
+              "hit": 0.4,
+              "reciprocal_rank": 0.3,
+              "chunk_precision": 0.2,
+              "record_precision": 0.2,
+              "context_words": 40.6
+            },
+            "aggregation": {
+              "recall": 0.06413834227787715,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.3333333333333333,
+              "record_precision": 0.3333333333333333,
+              "context_words": 44.4
+            },
+            "multi-hop": {
+              "recall": 0.22282051282051282,
+              "hit": 1.0,
+              "reciprocal_rank": 0.8,
+              "chunk_precision": 0.4666666666666666,
+              "record_precision": 0.4666666666666666,
+              "context_words": 42.8
+            }
+          },
           "@5": {
             "lookup": {
               "recall": 0.925,
               "hit": 1.0,
               "reciprocal_rank": 0.8,
-              "precision": 0.36,
+              "chunk_precision": 0.36,
+              "record_precision": 0.36,
               "context_words": 82.0
             },
             "all": {
               "recall": 0.3364298847147684,
               "hit": 0.75,
               "reciprocal_rank": 0.625,
-              "precision": 0.28,
+              "chunk_precision": 0.28,
+              "record_precision": 0.28,
               "context_words": 73.55
             },
             "filter": {
               "recall": 0.07222222222222222,
               "hit": 0.4,
               "reciprocal_rank": 0.3,
-              "precision": 0.12000000000000002,
+              "chunk_precision": 0.12000000000000002,
+              "record_precision": 0.12000000000000002,
               "context_words": 67.4
             },
             "aggregation": {
               "recall": 0.09490757304710792,
               "hit": 0.6,
               "reciprocal_rank": 0.6,
-              "precision": 0.27999999999999997,
+              "chunk_precision": 0.27999999999999997,
+              "record_precision": 0.27999999999999997,
               "context_words": 74.0
             },
             "multi-hop": {
               "recall": 0.25358974358974357,
               "hit": 1.0,
               "reciprocal_rank": 0.8,
-              "precision": 0.36,
+              "chunk_precision": 0.36,
+              "record_precision": 0.36,
               "context_words": 70.8
             }
           },
@@ -597,74 +1157,168 @@
               "recall": 1.0,
               "hit": 1.0,
               "reciprocal_rank": 0.8,
-              "precision": 0.24000000000000005,
+              "chunk_precision": 0.24000000000000005,
+              "record_precision": 0.24000000000000005,
               "context_words": 157.8
             },
             "all": {
               "recall": 0.3844285430331941,
               "hit": 0.75,
               "reciprocal_rank": 0.625,
-              "precision": 0.2,
+              "chunk_precision": 0.2,
+              "record_precision": 0.2,
               "context_words": 145.05
             },
             "filter": {
               "recall": 0.07222222222222222,
               "hit": 0.4,
               "reciprocal_rank": 0.3,
-              "precision": 0.06000000000000001,
+              "chunk_precision": 0.06000000000000001,
+              "record_precision": 0.06000000000000001,
               "context_words": 134.4
             },
             "aggregation": {
               "recall": 0.1811329755515802,
               "hit": 0.6,
               "reciprocal_rank": 0.6,
-              "precision": 0.28,
+              "chunk_precision": 0.28,
+              "record_precision": 0.28,
               "context_words": 145.0
             },
             "multi-hop": {
               "recall": 0.28435897435897434,
               "hit": 1.0,
               "reciprocal_rank": 0.8,
-              "precision": 0.21999999999999997,
+              "chunk_precision": 0.21999999999999997,
+              "record_precision": 0.21999999999999997,
               "context_words": 143.0
             }
           }
         },
         "sparse": {
+          "@1": {
+            "lookup": {
+              "recall": 0.825,
+              "hit": 1.0,
+              "reciprocal_rank": 1.0,
+              "chunk_precision": 1.0,
+              "record_precision": 1.0,
+              "context_words": 16.4
+            },
+            "all": {
+              "recall": 0.23714160839160833,
+              "hit": 0.5,
+              "reciprocal_rank": 0.5,
+              "chunk_precision": 0.5,
+              "record_precision": 0.5,
+              "context_words": 16.55
+            },
+            "filter": {
+              "recall": 0.0,
+              "hit": 0.0,
+              "reciprocal_rank": 0.0,
+              "chunk_precision": 0.0,
+              "record_precision": 0.0,
+              "context_words": 17.8
+            },
+            "aggregation": {
+              "recall": 0.0468997668997669,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.6,
+              "record_precision": 0.6,
+              "context_words": 16.4
+            },
+            "multi-hop": {
+              "recall": 0.07666666666666666,
+              "hit": 0.4,
+              "reciprocal_rank": 0.4,
+              "chunk_precision": 0.4,
+              "record_precision": 0.4,
+              "context_words": 15.6
+            }
+          },
+          "@3": {
+            "lookup": {
+              "recall": 0.875,
+              "hit": 1.0,
+              "reciprocal_rank": 1.0,
+              "chunk_precision": 0.4666666666666667,
+              "record_precision": 0.4666666666666667,
+              "context_words": 49.4
+            },
+            "all": {
+              "recall": 0.29040501165501165,
+              "hit": 0.65,
+              "reciprocal_rank": 0.5666666666666667,
+              "chunk_precision": 0.31666666666666665,
+              "record_precision": 0.31666666666666665,
+              "context_words": 47.15
+            },
+            "filter": {
+              "recall": 0.05,
+              "hit": 0.2,
+              "reciprocal_rank": 0.06666666666666667,
+              "chunk_precision": 0.06666666666666667,
+              "record_precision": 0.06666666666666667,
+              "context_words": 48.6
+            },
+            "aggregation": {
+              "recall": 0.09585081585081585,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.39999999999999997,
+              "record_precision": 0.39999999999999997,
+              "context_words": 46.6
+            },
+            "multi-hop": {
+              "recall": 0.14076923076923076,
+              "hit": 0.8,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.3333333333333333,
+              "record_precision": 0.3333333333333333,
+              "context_words": 44.0
+            }
+          },
           "@5": {
             "lookup": {
               "recall": 0.925,
               "hit": 1.0,
               "reciprocal_rank": 1.0,
-              "precision": 0.36,
+              "chunk_precision": 0.36,
+              "record_precision": 0.36,
               "context_words": 80.6
             },
             "all": {
               "recall": 0.32283508158508156,
               "hit": 0.65,
               "reciprocal_rank": 0.5666666666666667,
-              "precision": 0.26,
+              "chunk_precision": 0.26,
+              "record_precision": 0.26,
               "context_words": 77.0
             },
             "filter": {
               "recall": 0.05,
               "hit": 0.2,
               "reciprocal_rank": 0.06666666666666667,
-              "precision": 0.04,
+              "chunk_precision": 0.04,
+              "record_precision": 0.04,
               "context_words": 80.0
             },
             "aggregation": {
               "recall": 0.1448018648018648,
               "hit": 0.6,
               "reciprocal_rank": 0.6,
-              "precision": 0.36,
+              "chunk_precision": 0.36,
+              "record_precision": 0.36,
               "context_words": 75.2
             },
             "multi-hop": {
               "recall": 0.17153846153846156,
               "hit": 0.8,
               "reciprocal_rank": 0.6,
-              "precision": 0.27999999999999997,
+              "chunk_precision": 0.27999999999999997,
+              "record_precision": 0.27999999999999997,
               "context_words": 72.2
             }
           },
@@ -673,35 +1327,40 @@
               "recall": 1.0,
               "hit": 1.0,
               "reciprocal_rank": 1.0,
-              "precision": 0.24000000000000005,
+              "chunk_precision": 0.24000000000000005,
+              "record_precision": 0.24000000000000005,
               "context_words": 157.6
             },
             "all": {
               "recall": 0.4572785547785547,
               "hit": 0.7,
               "reciprocal_rank": 0.5738095238095238,
-              "precision": 0.26000000000000006,
+              "chunk_precision": 0.26000000000000006,
+              "record_precision": 0.26000000000000006,
               "context_words": 151.3
             },
             "filter": {
               "recall": 0.18333333333333332,
               "hit": 0.4,
               "reciprocal_rank": 0.09523809523809523,
-              "precision": 0.12,
+              "chunk_precision": 0.12,
+              "record_precision": 0.12,
               "context_words": 160.4
             },
             "aggregation": {
               "recall": 0.2980885780885781,
               "hit": 0.6,
               "reciprocal_rank": 0.6,
-              "precision": 0.38,
+              "chunk_precision": 0.38,
+              "record_precision": 0.38,
               "context_words": 143.0
             },
             "multi-hop": {
               "recall": 0.34769230769230763,
               "hit": 0.8,
               "reciprocal_rank": 0.6,
-              "precision": 0.3,
+              "chunk_precision": 0.3,
+              "record_precision": 0.3,
               "context_words": 144.2
             }
           }
@@ -713,35 +1372,40 @@
             "recall": 1.0,
             "hit": 1.0,
             "reciprocal_rank": 1.0,
-            "precision": 0.16322296124927704,
+            "chunk_precision": 0.16322296124927704,
+            "record_precision": 0.16322296124927704,
             "context_words": 244.8
           },
           "all": {
             "recall": 0.45785968553410417,
             "hit": 0.85,
             "reciprocal_rank": 0.7341666666666666,
-            "precision": 0.17252225586590914,
+            "chunk_precision": 0.17252225586590914,
+            "record_precision": 0.17252225586590914,
             "context_words": 244.35
           },
           "filter": {
             "recall": 0.1841269841269841,
             "hit": 0.6,
             "reciprocal_rank": 0.4666666666666666,
-            "precision": 0.09523809523809523,
+            "chunk_precision": 0.09523809523809523,
+            "record_precision": 0.09523809523809523,
             "context_words": 243.8
           },
           "aggregation": {
             "recall": 0.28423483493250934,
             "hit": 0.8,
             "reciprocal_rank": 0.62,
-            "precision": 0.245219298245614,
+            "chunk_precision": 0.245219298245614,
+            "record_precision": 0.245219298245614,
             "context_words": 244.2
           },
           "multi-hop": {
             "recall": 0.363076923076923,
             "hit": 1.0,
             "reciprocal_rank": 0.85,
-            "precision": 0.18640866873065015,
+            "chunk_precision": 0.18640866873065015,
+            "record_precision": 0.18640866873065015,
             "context_words": 244.6
           }
         },
@@ -750,35 +1414,40 @@
             "recall": 1.0,
             "hit": 1.0,
             "reciprocal_rank": 1.0,
-            "precision": 0.03832238816994369,
+            "chunk_precision": 0.03832238816994369,
+            "record_precision": 0.03832238816994369,
             "context_words": 995.6
           },
           "all": {
             "recall": 0.6200455164990049,
             "hit": 0.9,
             "reciprocal_rank": 0.7350287356321838,
-            "precision": 0.0684948123817863,
+            "chunk_precision": 0.0684948123817863,
+            "record_precision": 0.0684948123817863,
             "context_words": 994.1
           },
           "filter": {
             "recall": 0.46428571428571425,
             "hit": 0.8,
             "reciprocal_rank": 0.47011494252873565,
-            "precision": 0.05243959201474786,
+            "chunk_precision": 0.05243959201474786,
+            "record_precision": 0.05243959201474786,
             "context_words": 991.2
           },
           "aggregation": {
             "recall": 0.5307681465821001,
             "hit": 0.8,
             "reciprocal_rank": 0.62,
-            "precision": 0.12166820184364044,
+            "chunk_precision": 0.12166820184364044,
+            "record_precision": 0.12166820184364044,
             "context_words": 995.4
           },
           "multi-hop": {
             "recall": 0.4851282051282051,
             "hit": 1.0,
             "reciprocal_rank": 0.85,
-            "precision": 0.06154906749881319,
+            "chunk_precision": 0.06154906749881319,
+            "record_precision": 0.06154906749881319,
             "context_words": 994.2
           }
         },
@@ -787,155 +1456,240 @@
             "recall": 1.0,
             "hit": 1.0,
             "reciprocal_rank": 1.0,
-            "precision": 0.01998753600852048,
+            "chunk_precision": 0.01998753600852048,
+            "record_precision": 0.01998753600852048,
             "context_words": 1989.0
           },
           "all": {
             "recall": 0.7790795638470057,
             "hit": 0.95,
             "reciprocal_rank": 0.7355969174503657,
-            "precision": 0.04473845472443745,
+            "chunk_precision": 0.04473845472443745,
+            "record_precision": 0.04473845472443745,
             "context_words": 1991.3
           },
           "filter": {
             "recall": 0.6714285714285715,
             "hit": 0.8,
             "reciprocal_rank": 0.47011494252873565,
-            "precision": 0.03373681465529073,
+            "chunk_precision": 0.03373681465529073,
+            "record_precision": 0.03373681465529073,
             "context_words": 1991.6
           },
           "aggregation": {
             "recall": 0.822325581395349,
             "hit": 1.0,
             "reciprocal_rank": 0.6222727272727273,
-            "precision": 0.08435153451727737,
+            "chunk_precision": 0.08435153451727737,
+            "record_precision": 0.08435153451727737,
             "context_words": 1990.4
           },
           "multi-hop": {
             "recall": 0.6225641025641026,
             "hit": 1.0,
             "reciprocal_rank": 0.85,
-            "precision": 0.04087793371666122,
+            "chunk_precision": 0.04087793371666122,
+            "record_precision": 0.04087793371666122,
             "context_words": 1994.2
           }
         }
       },
       "per_question_hybrid": {
         "q001": {
+          "recall@1": 1.0,
+          "rr@1": 1.0,
+          "recall@3": 1.0,
+          "rr@3": 1.0,
           "recall@5": 1.0,
           "rr@5": 1.0,
           "recall@10": 1.0,
           "rr@10": 1.0
         },
         "q002": {
+          "recall@1": 1.0,
+          "rr@1": 1.0,
+          "recall@3": 1.0,
+          "rr@3": 1.0,
           "recall@5": 1.0,
           "rr@5": 1.0,
           "recall@10": 1.0,
           "rr@10": 1.0
         },
         "q003": {
+          "recall@1": 1.0,
+          "rr@1": 1.0,
+          "recall@3": 1.0,
+          "rr@3": 1.0,
           "recall@5": 1.0,
           "rr@5": 1.0,
           "recall@10": 1.0,
           "rr@10": 1.0
         },
         "q004": {
+          "recall@1": 0.125,
+          "rr@1": 1.0,
+          "recall@3": 0.375,
+          "rr@3": 1.0,
           "recall@5": 0.625,
           "rr@5": 1.0,
           "recall@10": 1.0,
           "rr@10": 1.0
         },
         "q005": {
+          "recall@1": 1.0,
+          "rr@1": 1.0,
+          "recall@3": 1.0,
+          "rr@3": 1.0,
           "recall@5": 1.0,
           "rr@5": 1.0,
           "recall@10": 1.0,
           "rr@10": 1.0
         },
         "q006": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.0,
+          "rr@3": 0.0,
           "recall@5": 0.0,
           "rr@5": 0.0,
           "recall@10": 0.0,
           "rr@10": 0.0
         },
         "q007": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.0,
+          "rr@3": 0.0,
           "recall@5": 0.0,
           "rr@5": 0.0,
           "recall@10": 0.0,
           "rr@10": 0.0
         },
         "q008": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.0,
+          "rr@3": 0.0,
           "recall@5": 0.0,
           "rr@5": 0.0,
           "recall@10": 0.0,
           "rr@10": 0.0
         },
         "q009": {
+          "recall@1": 0.25,
+          "rr@1": 1.0,
+          "recall@3": 0.25,
+          "rr@3": 1.0,
           "recall@5": 0.25,
           "rr@5": 1.0,
           "recall@10": 0.5,
           "rr@10": 1.0
         },
         "q010": {
+          "recall@1": 0.05555555555555555,
+          "rr@1": 1.0,
+          "recall@3": 0.05555555555555555,
+          "rr@3": 1.0,
           "recall@5": 0.05555555555555555,
           "rr@5": 1.0,
           "recall@10": 0.1111111111111111,
           "rr@10": 1.0
         },
         "q011": {
+          "recall@1": 0.07692307692307693,
+          "rr@1": 1.0,
+          "recall@3": 0.23076923076923078,
+          "rr@3": 1.0,
           "recall@5": 0.38461538461538464,
           "rr@5": 1.0,
           "recall@10": 0.7692307692307693,
           "rr@10": 1.0
         },
         "q012": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.0,
+          "rr@3": 0.0,
           "recall@5": 0.0,
           "rr@5": 0.0,
           "recall@10": 0.09090909090909091,
           "rr@10": 0.1
         },
         "q013": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.0,
+          "rr@3": 0.0,
           "recall@5": 0.0,
           "rr@5": 0.0,
           "recall@10": 0.0,
           "rr@10": 0.0
         },
         "q014": {
+          "recall@1": 0.06666666666666667,
+          "rr@1": 1.0,
+          "recall@3": 0.06666666666666667,
+          "rr@3": 1.0,
           "recall@5": 0.06666666666666667,
           "rr@5": 1.0,
           "recall@10": 0.13333333333333333,
           "rr@10": 1.0
         },
         "q015": {
+          "recall@1": 0.023255813953488372,
+          "rr@1": 1.0,
+          "recall@3": 0.023255813953488372,
+          "rr@3": 1.0,
           "recall@5": 0.023255813953488372,
           "rr@5": 1.0,
           "recall@10": 0.023255813953488372,
           "rr@10": 1.0
         },
         "q016": {
+          "recall@1": 0.16666666666666666,
+          "rr@1": 1.0,
+          "recall@3": 0.16666666666666666,
+          "rr@3": 1.0,
           "recall@5": 0.16666666666666666,
           "rr@5": 1.0,
           "recall@10": 0.16666666666666666,
           "rr@10": 1.0
         },
         "q017": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.3333333333333333,
+          "rr@3": 0.3333333333333333,
           "recall@5": 0.3333333333333333,
           "rr@5": 0.3333333333333333,
           "recall@10": 0.3333333333333333,
           "rr@10": 0.3333333333333333
         },
         "q018": {
+          "recall@1": 0.07692307692307693,
+          "rr@1": 1.0,
+          "recall@3": 0.23076923076923078,
+          "rr@3": 1.0,
           "recall@5": 0.3076923076923077,
           "rr@5": 1.0,
           "recall@10": 0.5384615384615384,
           "rr@10": 1.0
         },
         "q019": {
+          "recall@1": 0.3333333333333333,
+          "rr@1": 1.0,
+          "recall@3": 0.3333333333333333,
+          "rr@3": 1.0,
           "recall@5": 0.3333333333333333,
           "rr@5": 1.0,
           "recall@10": 0.3333333333333333,
           "rr@10": 1.0
         },
         "q020": {
+          "recall@1": 0.05,
+          "rr@1": 1.0,
+          "recall@3": 0.05,
+          "rr@3": 1.0,
           "recall@5": 0.05,
           "rr@5": 1.0,
           "recall@10": 0.05,
@@ -945,44 +1699,133 @@
     },
     "hierarchical": {
       "chunks": 1369,
-      "index_build_seconds": 18.1,
-      "hybrid_latency_p50_ms": 27.5,
+      "index_build_seconds": 15.1,
+      "hybrid_latency_p50_ms": 22.6,
       "modes": {
         "hybrid": {
+          "@1": {
+            "lookup": {
+              "recall": 0.825,
+              "hit": 1.0,
+              "reciprocal_rank": 1.0,
+              "chunk_precision": 1.0,
+              "record_precision": 1.0,
+              "context_words": 16.6
+            },
+            "all": {
+              "recall": 0.2584384317233154,
+              "hit": 0.65,
+              "reciprocal_rank": 0.65,
+              "chunk_precision": 0.65,
+              "record_precision": 0.65,
+              "context_words": 17.3
+            },
+            "filter": {
+              "recall": 0.05,
+              "hit": 0.2,
+              "reciprocal_rank": 0.2,
+              "chunk_precision": 0.2,
+              "record_precision": 0.2,
+              "context_words": 17.4
+            },
+            "aggregation": {
+              "recall": 0.03336911150864639,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.6,
+              "record_precision": 0.6,
+              "context_words": 16.0
+            },
+            "multi-hop": {
+              "recall": 0.12538461538461537,
+              "hit": 0.8,
+              "reciprocal_rank": 0.8,
+              "chunk_precision": 0.8,
+              "record_precision": 0.8,
+              "context_words": 19.2
+            }
+          },
+          "@3": {
+            "lookup": {
+              "recall": 0.875,
+              "hit": 1.0,
+              "reciprocal_rank": 1.0,
+              "chunk_precision": 0.4666666666666667,
+              "record_precision": 0.4666666666666667,
+              "context_words": 50.8
+            },
+            "all": {
+              "recall": 0.30576749155237526,
+              "hit": 0.75,
+              "reciprocal_rank": 0.6833333333333333,
+              "chunk_precision": 0.3499999999999999,
+              "record_precision": 0.34583333333333327,
+              "context_words": 50.75
+            },
+            "filter": {
+              "recall": 0.061111111111111116,
+              "hit": 0.4,
+              "reciprocal_rank": 0.26666666666666666,
+              "chunk_precision": 0.13333333333333333,
+              "record_precision": 0.13333333333333333,
+              "context_words": 51.4
+            },
+            "aggregation": {
+              "recall": 0.06413834227787715,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.3333333333333333,
+              "record_precision": 0.3333333333333333,
+              "context_words": 47.4
+            },
+            "multi-hop": {
+              "recall": 0.22282051282051282,
+              "hit": 1.0,
+              "reciprocal_rank": 0.8666666666666666,
+              "chunk_precision": 0.4666666666666666,
+              "record_precision": 0.45,
+              "context_words": 53.4
+            }
+          },
           "@5": {
             "lookup": {
               "recall": 0.925,
               "hit": 1.0,
               "reciprocal_rank": 1.0,
-              "precision": 0.36,
+              "chunk_precision": 0.36,
+              "record_precision": 0.3533333333333334,
               "context_words": 87.2
             },
             "all": {
               "recall": 0.35341706420194785,
               "hit": 0.75,
               "reciprocal_rank": 0.6833333333333333,
-              "precision": 0.29000000000000004,
+              "chunk_precision": 0.29000000000000004,
+              "record_precision": 0.27833333333333343,
               "context_words": 85.45
             },
             "filter": {
               "recall": 0.12222222222222223,
               "hit": 0.4,
               "reciprocal_rank": 0.26666666666666666,
-              "precision": 0.16,
+              "chunk_precision": 0.16,
+              "record_precision": 0.16,
               "context_words": 84.6
             },
             "aggregation": {
               "recall": 0.09490757304710792,
               "hit": 0.6,
               "reciprocal_rank": 0.6,
-              "precision": 0.27999999999999997,
+              "chunk_precision": 0.27999999999999997,
+              "record_precision": 0.27999999999999997,
               "context_words": 79.0
             },
             "multi-hop": {
               "recall": 0.27153846153846156,
               "hit": 1.0,
               "reciprocal_rank": 0.8666666666666666,
-              "precision": 0.36,
+              "chunk_precision": 0.36,
+              "record_precision": 0.31999999999999995,
               "context_words": 91.0
             }
           },
@@ -991,74 +1834,168 @@
               "recall": 1.0,
               "hit": 1.0,
               "reciprocal_rank": 1.0,
-              "precision": 0.24000000000000005,
+              "chunk_precision": 0.24000000000000005,
+              "record_precision": 0.21613636363636363,
               "context_words": 177.0
             },
             "all": {
               "recall": 0.39978944182432546,
               "hit": 0.8,
               "reciprocal_rank": 0.6895833333333333,
-              "precision": 0.22000000000000003,
+              "chunk_precision": 0.22000000000000003,
+              "record_precision": 0.18572240259740264,
               "context_words": 173.7
             },
             "filter": {
               "recall": 0.12222222222222223,
               "hit": 0.4,
               "reciprocal_rank": 0.26666666666666666,
-              "precision": 0.08,
+              "chunk_precision": 0.08,
+              "record_precision": 0.08,
               "context_words": 172.6
             },
             "aggregation": {
               "recall": 0.17462785276738765,
               "hit": 0.8,
               "reciprocal_rank": 0.625,
-              "precision": 0.26000000000000006,
+              "chunk_precision": 0.26000000000000006,
+              "record_precision": 0.2324675324675325,
               "context_words": 159.8
             },
             "multi-hop": {
               "recall": 0.3023076923076923,
               "hit": 1.0,
               "reciprocal_rank": 0.8666666666666666,
-              "precision": 0.30000000000000004,
+              "chunk_precision": 0.30000000000000004,
+              "record_precision": 0.21428571428571427,
               "context_words": 185.4
             }
           }
         },
         "dense": {
+          "@1": {
+            "lookup": {
+              "recall": 0.625,
+              "hit": 0.8,
+              "reciprocal_rank": 0.8,
+              "chunk_precision": 0.8,
+              "record_precision": 0.8,
+              "context_words": 16.6
+            },
+            "all": {
+              "recall": 0.20843843172331544,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.6,
+              "record_precision": 0.6,
+              "context_words": 16.9
+            },
+            "filter": {
+              "recall": 0.05,
+              "hit": 0.2,
+              "reciprocal_rank": 0.2,
+              "chunk_precision": 0.2,
+              "record_precision": 0.2,
+              "context_words": 17.2
+            },
+            "aggregation": {
+              "recall": 0.03336911150864639,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.6,
+              "record_precision": 0.6,
+              "context_words": 16.0
+            },
+            "multi-hop": {
+              "recall": 0.12538461538461537,
+              "hit": 0.8,
+              "reciprocal_rank": 0.8,
+              "chunk_precision": 0.8,
+              "record_precision": 0.8,
+              "context_words": 17.8
+            }
+          },
+          "@3": {
+            "lookup": {
+              "recall": 0.875,
+              "hit": 1.0,
+              "reciprocal_rank": 0.9,
+              "chunk_precision": 0.4666666666666667,
+              "record_precision": 0.4666666666666667,
+              "context_words": 52.0
+            },
+            "all": {
+              "recall": 0.308545269330153,
+              "hit": 0.75,
+              "reciprocal_rank": 0.675,
+              "chunk_precision": 0.3666666666666666,
+              "record_precision": 0.3666666666666666,
+              "context_words": 51.4
+            },
+            "filter": {
+              "recall": 0.07222222222222222,
+              "hit": 0.4,
+              "reciprocal_rank": 0.3,
+              "chunk_precision": 0.2,
+              "record_precision": 0.2,
+              "context_words": 53.2
+            },
+            "aggregation": {
+              "recall": 0.06413834227787715,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.3333333333333333,
+              "record_precision": 0.3333333333333333,
+              "context_words": 47.8
+            },
+            "multi-hop": {
+              "recall": 0.22282051282051282,
+              "hit": 1.0,
+              "reciprocal_rank": 0.9,
+              "chunk_precision": 0.4666666666666666,
+              "record_precision": 0.4666666666666666,
+              "context_words": 52.6
+            }
+          },
           "@5": {
             "lookup": {
               "recall": 0.925,
               "hit": 1.0,
               "reciprocal_rank": 0.9,
-              "precision": 0.36,
+              "chunk_precision": 0.36,
+              "record_precision": 0.3533333333333334,
               "context_words": 87.8
             },
             "all": {
               "recall": 0.33536150864639236,
               "hit": 0.75,
               "reciprocal_rank": 0.675,
-              "precision": 0.29000000000000004,
+              "chunk_precision": 0.29000000000000004,
+              "record_precision": 0.2716666666666667,
               "context_words": 85.85
             },
             "filter": {
               "recall": 0.08333333333333333,
               "hit": 0.4,
               "reciprocal_rank": 0.3,
-              "precision": 0.16,
+              "chunk_precision": 0.16,
+              "record_precision": 0.16,
               "context_words": 86.6
             },
             "aggregation": {
               "recall": 0.09490757304710792,
               "hit": 0.6,
               "reciprocal_rank": 0.6,
-              "precision": 0.27999999999999997,
+              "chunk_precision": 0.27999999999999997,
+              "record_precision": 0.27999999999999997,
               "context_words": 79.8
             },
             "multi-hop": {
               "recall": 0.2382051282051282,
               "hit": 1.0,
               "reciprocal_rank": 0.9,
-              "precision": 0.36,
+              "chunk_precision": 0.36,
+              "record_precision": 0.29333333333333333,
               "context_words": 89.2
             }
           },
@@ -1067,74 +2004,168 @@
               "recall": 1.0,
               "hit": 1.0,
               "reciprocal_rank": 0.9,
-              "precision": 0.24000000000000005,
+              "chunk_precision": 0.24000000000000005,
+              "record_precision": 0.2040151515151515,
               "context_words": 178.2
             },
             "all": {
               "recall": 0.3995140131186643,
               "hit": 0.75,
               "reciprocal_rank": 0.675,
-              "precision": 0.23500000000000004,
+              "chunk_precision": 0.23500000000000004,
+              "record_precision": 0.1960162753912754,
               "context_words": 173.2
             },
             "filter": {
               "recall": 0.08333333333333333,
               "hit": 0.4,
               "reciprocal_rank": 0.3,
-              "precision": 0.08,
+              "chunk_precision": 0.08,
+              "record_precision": 0.07818181818181817,
               "context_words": 172.8
             },
             "aggregation": {
               "recall": 0.1924150268336315,
               "hit": 0.6,
               "reciprocal_rank": 0.6,
-              "precision": 0.3,
+              "chunk_precision": 0.3,
+              "record_precision": 0.28615384615384615,
               "context_words": 159.6
             },
             "multi-hop": {
               "recall": 0.3223076923076923,
               "hit": 1.0,
               "reciprocal_rank": 0.9,
-              "precision": 0.32,
+              "chunk_precision": 0.32,
+              "record_precision": 0.21571428571428575,
               "context_words": 182.2
             }
           }
         },
         "sparse": {
+          "@1": {
+            "lookup": {
+              "recall": 0.825,
+              "hit": 1.0,
+              "reciprocal_rank": 1.0,
+              "chunk_precision": 1.0,
+              "record_precision": 1.0,
+              "context_words": 16.4
+            },
+            "all": {
+              "recall": 0.24098776223776217,
+              "hit": 0.55,
+              "reciprocal_rank": 0.55,
+              "chunk_precision": 0.55,
+              "record_precision": 0.525,
+              "context_words": 18.25
+            },
+            "filter": {
+              "recall": 0.0,
+              "hit": 0.0,
+              "reciprocal_rank": 0.0,
+              "chunk_precision": 0.0,
+              "record_precision": 0.0,
+              "context_words": 18.8
+            },
+            "aggregation": {
+              "recall": 0.0468997668997669,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.6,
+              "record_precision": 0.5,
+              "context_words": 18.6
+            },
+            "multi-hop": {
+              "recall": 0.09205128205128205,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.6,
+              "record_precision": 0.6,
+              "context_words": 19.2
+            }
+          },
+          "@3": {
+            "lookup": {
+              "recall": 0.875,
+              "hit": 1.0,
+              "reciprocal_rank": 1.0,
+              "chunk_precision": 0.4666666666666667,
+              "record_precision": 0.4666666666666667,
+              "context_words": 52.6
+            },
+            "all": {
+              "recall": 0.29702894327894325,
+              "hit": 0.7,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.35,
+              "record_precision": 0.33249999999999996,
+              "context_words": 54.25
+            },
+            "filter": {
+              "recall": 0.061111111111111116,
+              "hit": 0.4,
+              "reciprocal_rank": 0.13333333333333333,
+              "chunk_precision": 0.13333333333333333,
+              "record_precision": 0.13333333333333333,
+              "context_words": 53.6
+            },
+            "aggregation": {
+              "recall": 0.09585081585081585,
+              "hit": 0.6,
+              "reciprocal_rank": 0.6,
+              "chunk_precision": 0.39999999999999997,
+              "record_precision": 0.3466666666666666,
+              "context_words": 55.2
+            },
+            "multi-hop": {
+              "recall": 0.15615384615384617,
+              "hit": 0.8,
+              "reciprocal_rank": 0.6666666666666666,
+              "chunk_precision": 0.39999999999999997,
+              "record_precision": 0.3833333333333333,
+              "context_words": 55.6
+            }
+          },
           "@5": {
             "lookup": {
               "recall": 0.925,
               "hit": 1.0,
               "reciprocal_rank": 1.0,
-              "precision": 0.36,
+              "chunk_precision": 0.36,
+              "record_precision": 0.3485714285714286,
               "context_words": 88.2
             },
             "all": {
               "recall": 0.3634916472416472,
               "hit": 0.75,
               "reciprocal_rank": 0.6100000000000001,
-              "precision": 0.30000000000000004,
+              "chunk_precision": 0.30000000000000004,
+              "record_precision": 0.2823809523809524,
               "context_words": 90.55
             },
             "filter": {
               "recall": 0.061111111111111116,
               "hit": 0.4,
               "reciprocal_rank": 0.13333333333333333,
-              "precision": 0.08,
+              "chunk_precision": 0.08,
+              "record_precision": 0.08,
               "context_words": 89.0
             },
             "aggregation": {
               "recall": 0.262983682983683,
               "hit": 0.8,
               "reciprocal_rank": 0.64,
-              "precision": 0.44000000000000006,
+              "chunk_precision": 0.44000000000000006,
+              "record_precision": 0.39428571428571424,
               "context_words": 91.0
             },
             "multi-hop": {
               "recall": 0.20487179487179485,
               "hit": 0.8,
               "reciprocal_rank": 0.6666666666666666,
-              "precision": 0.32,
+              "chunk_precision": 0.32,
+              "record_precision": 0.30666666666666664,
               "context_words": 94.0
             }
           },
@@ -1143,35 +2174,40 @@
               "recall": 1.0,
               "hit": 1.0,
               "reciprocal_rank": 1.0,
-              "precision": 0.24000000000000005,
+              "chunk_precision": 0.24000000000000005,
+              "record_precision": 0.2325,
               "context_words": 176.8
             },
             "all": {
               "recall": 0.4792229992229992,
               "hit": 0.75,
               "reciprocal_rank": 0.6100000000000001,
-              "precision": 0.26500000000000007,
+              "chunk_precision": 0.26500000000000007,
+              "record_precision": 0.22787524975024973,
               "context_words": 180.9
             },
             "filter": {
               "recall": 0.16111111111111112,
               "hit": 0.4,
               "reciprocal_rank": 0.13333333333333333,
-              "precision": 0.08,
+              "chunk_precision": 0.08,
+              "record_precision": 0.08,
               "context_words": 179.4
             },
             "aggregation": {
               "recall": 0.4847552447552448,
               "hit": 0.8,
               "reciprocal_rank": 0.64,
-              "precision": 0.42000000000000004,
+              "chunk_precision": 0.42000000000000004,
+              "record_precision": 0.35978021978021973,
               "context_words": 178.8
             },
             "multi-hop": {
               "recall": 0.271025641025641,
               "hit": 0.8,
               "reciprocal_rank": 0.6666666666666666,
-              "precision": 0.31999999999999995,
+              "chunk_precision": 0.31999999999999995,
+              "record_precision": 0.23922077922077922,
               "context_words": 188.6
             }
           }
@@ -1183,35 +2219,40 @@
             "recall": 1.0,
             "hit": 1.0,
             "reciprocal_rank": 1.0,
-            "precision": 0.1810391363022942,
+            "chunk_precision": 0.1810391363022942,
+            "record_precision": 0.15748602274918064,
             "context_words": 241.6
           },
           "all": {
             "recall": 0.427148452322871,
             "hit": 0.8,
             "reciprocal_rank": 0.6849999999999999,
-            "precision": 0.20783789224191698,
+            "chunk_precision": 0.20783789224191698,
+            "record_precision": 0.17171503419181433,
             "context_words": 243.25
           },
           "filter": {
             "recall": 0.13333333333333333,
             "hit": 0.4,
             "reciprocal_rank": 0.26666666666666666,
-            "precision": 0.07142857142857142,
+            "chunk_precision": 0.07142857142857142,
+            "record_precision": 0.07142857142857142,
             "context_words": 245.2
           },
           "aggregation": {
             "recall": 0.2575681682658427,
             "hit": 0.8,
             "reciprocal_rank": 0.64,
-            "precision": 0.3055806938159879,
+            "chunk_precision": 0.3055806938159879,
+            "record_precision": 0.28233468286099866,
             "context_words": 241.4
           },
           "multi-hop": {
             "recall": 0.31769230769230766,
             "hit": 1.0,
             "reciprocal_rank": 0.8333333333333334,
-            "precision": 0.2733031674208145,
+            "chunk_precision": 0.2733031674208145,
+            "record_precision": 0.1756108597285068,
             "context_words": 244.8
           }
         },
@@ -1220,35 +2261,40 @@
             "recall": 1.0,
             "hit": 1.0,
             "reciprocal_rank": 1.0,
-            "precision": 0.0441678763514151,
+            "chunk_precision": 0.0441678763514151,
+            "record_precision": 0.032176704162047265,
             "context_words": 992.2
           },
           "all": {
             "recall": 0.6786194425729309,
             "hit": 0.95,
             "reciprocal_rank": 0.6887928599259692,
-            "precision": 0.12574081937399018,
+            "chunk_precision": 0.12574081937399018,
+            "record_precision": 0.07972326870524478,
             "context_words": 991.8
           },
           "filter": {
             "recall": 0.4357142857142858,
             "hit": 0.8,
             "reciprocal_rank": 0.27844827586206894,
-            "precision": 0.061897450488999785,
+            "chunk_precision": 0.061897450488999785,
+            "record_precision": 0.05804153978377401,
             "context_words": 996.2
           },
           "aggregation": {
             "recall": 0.6723532281671817,
             "hit": 1.0,
             "reciprocal_rank": 0.6433898305084746,
-            "precision": 0.25983435511737396,
+            "chunk_precision": 0.25983435511737396,
+            "record_precision": 0.14194090566665638,
             "context_words": 991.6
           },
           "multi-hop": {
             "recall": 0.6064102564102564,
             "hit": 1.0,
             "reciprocal_rank": 0.8333333333333334,
-            "precision": 0.13706359553817182,
+            "chunk_precision": 0.13706359553817182,
+            "record_precision": 0.08673392520850147,
             "context_words": 987.2
           }
         },
@@ -1257,155 +2303,240 @@
             "recall": 1.0,
             "hit": 1.0,
             "reciprocal_rank": 1.0,
-            "precision": 0.021950487235389136,
+            "chunk_precision": 0.021950487235389136,
+            "record_precision": 0.017623158892117973,
             "context_words": 1988.8
           },
           "all": {
             "recall": 0.8122572195246616,
             "hit": 0.95,
             "reciprocal_rank": 0.6887928599259692,
-            "precision": 0.07500376691410128,
+            "chunk_precision": 0.07500376691410128,
+            "record_precision": 0.05019652999891663,
             "context_words": 1992.1
           },
           "filter": {
             "recall": 0.6428571428571429,
             "hit": 0.8,
             "reciprocal_rank": 0.27844827586206894,
-            "precision": 0.03987989044182307,
+            "chunk_precision": 0.03987989044182307,
+            "record_precision": 0.03706644844115321,
             "context_words": 1994.2
           },
           "aggregation": {
             "recall": 0.9023255813953488,
             "hit": 1.0,
             "reciprocal_rank": 0.6433898305084746,
-            "precision": 0.16774589922047123,
+            "chunk_precision": 0.16774589922047123,
+            "record_precision": 0.095729146426093,
             "context_words": 1991.8
           },
           "multi-hop": {
             "recall": 0.7038461538461538,
             "hit": 1.0,
             "reciprocal_rank": 0.8333333333333334,
-            "precision": 0.07043879075872175,
+            "chunk_precision": 0.07043879075872175,
+            "record_precision": 0.05036736623630238,
             "context_words": 1993.6
           }
         }
       },
       "per_question_hybrid": {
         "q001": {
+          "recall@1": 1.0,
+          "rr@1": 1.0,
+          "recall@3": 1.0,
+          "rr@3": 1.0,
           "recall@5": 1.0,
           "rr@5": 1.0,
           "recall@10": 1.0,
           "rr@10": 1.0
         },
         "q002": {
+          "recall@1": 1.0,
+          "rr@1": 1.0,
+          "recall@3": 1.0,
+          "rr@3": 1.0,
           "recall@5": 1.0,
           "rr@5": 1.0,
           "recall@10": 1.0,
           "rr@10": 1.0
         },
         "q003": {
+          "recall@1": 1.0,
+          "rr@1": 1.0,
+          "recall@3": 1.0,
+          "rr@3": 1.0,
           "recall@5": 1.0,
           "rr@5": 1.0,
           "recall@10": 1.0,
           "rr@10": 1.0
         },
         "q004": {
+          "recall@1": 0.125,
+          "rr@1": 1.0,
+          "recall@3": 0.375,
+          "rr@3": 1.0,
           "recall@5": 0.625,
           "rr@5": 1.0,
           "recall@10": 1.0,
           "rr@10": 1.0
         },
         "q005": {
+          "recall@1": 1.0,
+          "rr@1": 1.0,
+          "recall@3": 1.0,
+          "rr@3": 1.0,
           "recall@5": 1.0,
           "rr@5": 1.0,
           "recall@10": 1.0,
           "rr@10": 1.0
         },
         "q006": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.0,
+          "rr@3": 0.0,
           "recall@5": 0.0,
           "rr@5": 0.0,
           "recall@10": 0.0,
           "rr@10": 0.0
         },
         "q007": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.0,
+          "rr@3": 0.0,
           "recall@5": 0.0,
           "rr@5": 0.0,
           "recall@10": 0.0,
           "rr@10": 0.0
         },
         "q008": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.0,
+          "rr@3": 0.0,
           "recall@5": 0.0,
           "rr@5": 0.0,
           "recall@10": 0.0,
           "rr@10": 0.0
         },
         "q009": {
+          "recall@1": 0.25,
+          "rr@1": 1.0,
+          "recall@3": 0.25,
+          "rr@3": 1.0,
           "recall@5": 0.5,
           "rr@5": 1.0,
           "recall@10": 0.5,
           "rr@10": 1.0
         },
         "q010": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.05555555555555555,
+          "rr@3": 0.3333333333333333,
           "recall@5": 0.1111111111111111,
           "rr@5": 0.3333333333333333,
           "recall@10": 0.1111111111111111,
           "rr@10": 0.3333333333333333
         },
         "q011": {
+          "recall@1": 0.07692307692307693,
+          "rr@1": 1.0,
+          "recall@3": 0.23076923076923078,
+          "rr@3": 1.0,
           "recall@5": 0.38461538461538464,
           "rr@5": 1.0,
           "recall@10": 0.6923076923076923,
           "rr@10": 1.0
         },
         "q012": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.0,
+          "rr@3": 0.0,
           "recall@5": 0.0,
           "rr@5": 0.0,
           "recall@10": 0.09090909090909091,
           "rr@10": 0.125
         },
         "q013": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.0,
+          "rr@3": 0.0,
           "recall@5": 0.0,
           "rr@5": 0.0,
           "recall@10": 0.0,
           "rr@10": 0.0
         },
         "q014": {
+          "recall@1": 0.06666666666666667,
+          "rr@1": 1.0,
+          "recall@3": 0.06666666666666667,
+          "rr@3": 1.0,
           "recall@5": 0.06666666666666667,
           "rr@5": 1.0,
           "recall@10": 0.06666666666666667,
           "rr@10": 1.0
         },
         "q015": {
+          "recall@1": 0.023255813953488372,
+          "rr@1": 1.0,
+          "recall@3": 0.023255813953488372,
+          "rr@3": 1.0,
           "recall@5": 0.023255813953488372,
           "rr@5": 1.0,
           "recall@10": 0.023255813953488372,
           "rr@10": 1.0
         },
         "q016": {
+          "recall@1": 0.16666666666666666,
+          "rr@1": 1.0,
+          "recall@3": 0.16666666666666666,
+          "rr@3": 1.0,
           "recall@5": 0.3333333333333333,
           "rr@5": 1.0,
           "recall@10": 0.3333333333333333,
           "rr@10": 1.0
         },
         "q017": {
+          "recall@1": 0.0,
+          "rr@1": 0.0,
+          "recall@3": 0.3333333333333333,
+          "rr@3": 0.3333333333333333,
           "recall@5": 0.3333333333333333,
           "rr@5": 0.3333333333333333,
           "recall@10": 0.3333333333333333,
           "rr@10": 0.3333333333333333
         },
         "q018": {
+          "recall@1": 0.07692307692307693,
+          "rr@1": 1.0,
+          "recall@3": 0.23076923076923078,
+          "rr@3": 1.0,
           "recall@5": 0.3076923076923077,
           "rr@5": 1.0,
           "recall@10": 0.46153846153846156,
           "rr@10": 1.0
         },
         "q019": {
+          "recall@1": 0.3333333333333333,
+          "rr@1": 1.0,
+          "recall@3": 0.3333333333333333,
+          "rr@3": 1.0,
           "recall@5": 0.3333333333333333,
           "rr@5": 1.0,
           "recall@10": 0.3333333333333333,
           "rr@10": 1.0
         },
         "q020": {
+          "recall@1": 0.05,
+          "rr@1": 1.0,
+          "recall@3": 0.05,
+          "rr@3": 1.0,
           "recall@5": 0.05,
           "rr@5": 1.0,
           "recall@10": 0.05,

@@ -11,14 +11,20 @@ def chunk(*source_ids: str, words: int = 3) -> Chunk:
 def test_perfect_retrieval_scores_one_everywhere():
     scores = score_retrieval([chunk("INV-0001"), chunk("ORD-0001")], {"INV-0001", "ORD-0001"})
 
-    assert (scores.recall, scores.hit, scores.reciprocal_rank, scores.precision) == (1, 1, 1, 1)
+    assert (scores.recall, scores.hit, scores.reciprocal_rank, scores.chunk_precision) == (
+        1,
+        1,
+        1,
+        1,
+    )
+    assert scores.record_precision == 1
 
 
 def test_reciprocal_rank_uses_the_first_relevant_chunk():
     scores = score_retrieval([chunk("X"), chunk("Y"), chunk("INV-0001")], {"INV-0001"})
 
     assert scores.reciprocal_rank == pytest.approx(1 / 3)
-    assert scores.precision == pytest.approx(1 / 3)
+    assert scores.chunk_precision == pytest.approx(1 / 3)
 
 
 def test_recall_counts_expected_records_covered_not_chunks():
@@ -26,19 +32,32 @@ def test_recall_counts_expected_records_covered_not_chunks():
     scores = score_retrieval([chunk("A", "B", "Z")], {"A", "B", "C", "D"})
 
     assert scores.recall == pytest.approx(0.5)
-    assert scores.precision == 1.0
+    assert scores.chunk_precision == 1.0
+
+
+def test_record_precision_counts_the_waste_inside_a_big_chunk():
+    """One chunk, 1 needed record out of 4: chunk precision says 1.0, record says 0.25."""
+    scores = score_retrieval([chunk("A", "X", "Y", "Z")], {"A"})
+
+    assert scores.chunk_precision == 1.0
+    assert scores.record_precision == pytest.approx(0.25)
 
 
 def test_nothing_relevant_scores_zero():
     scores = score_retrieval([chunk("X")], {"A"})
 
-    assert (scores.recall, scores.hit, scores.reciprocal_rank, scores.precision) == (0, 0, 0, 0)
+    assert (scores.recall, scores.hit, scores.reciprocal_rank, scores.chunk_precision) == (
+        0,
+        0,
+        0,
+        0,
+    )
 
 
 def test_empty_retrieval_is_zero_not_an_error():
     scores = score_retrieval([], {"A"})
 
-    assert (scores.recall, scores.precision, scores.context_words) == (0, 0, 0)
+    assert (scores.recall, scores.chunk_precision, scores.context_words) == (0, 0, 0)
 
 
 def test_context_words_measure_how_much_text_is_handed_on():

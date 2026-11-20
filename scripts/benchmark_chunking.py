@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 GOLDEN_PATH = ROOT / "eval" / "golden_dataset" / "qa_pairs.jsonl"
 RESULTS_PATH = ROOT / "eval" / "reports" / "chunking_benchmark_results.json"
 RETRIEVALS_PATH = ROOT / "eval" / "reports" / "chunking_benchmark_retrievals.md"
-K_VALUES = (5, 10)
+K_VALUES = (1, 3, 5, 10)
 # Equal-context comparison: every strategy's hybrid ranking is cut at the same number of
 # words, since chunk sizes differ ~13x between fixed-size and record-level.
 WORD_BUDGETS = (250, 1000, 2000)

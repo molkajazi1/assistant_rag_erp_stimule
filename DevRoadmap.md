@@ -142,7 +142,7 @@ A step-by-step path from pre-development to a deployed, quantified RAG demo. Thi
 
 ## Phase 4 — Indexing, hybrid retrieval, and the chunking benchmark
 
-**Status:** ✅ Done (2026-11-11), decision awaiting the project owner's review. Recommended: hierarchical chunking, by a small margin over record-level; fixed-size loses at every equal context budget. Results, findings and caveats in [eval/reports/chunking_benchmark.md](eval/reports/chunking_benchmark.md).
+**Status:** ✅ Done (2026-11-11). **Decided: hierarchical chunking** (project owner, 2026-11-20), on recall within a 1,000-word budget, by a small margin over record-level; fixed-size loses at every equal context budget. Results, findings and caveats in [eval/reports/chunking_benchmark.md](eval/reports/chunking_benchmark.md).
 
 **Goal:** A working Chroma + BM25 hybrid retriever, and the first real benchmark result: which chunking strategy wins.
 
