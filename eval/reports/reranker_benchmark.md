@@ -1,6 +1,6 @@
 # Reranker benchmark
 
-Status: not started — pending golden dataset (see ARCHITECTURE.md §4a).
+Status: not started. Deferred until after the POC fast track (DevRoadmap.md); the 20-question golden dataset it needs exists. Candidates: ARCHITECTURE.md §4a.
 
 ## Objective
 

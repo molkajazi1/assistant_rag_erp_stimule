@@ -204,6 +204,9 @@ assistant-rag-erp-simule/
 └── scripts/
     ├── build_corpus.py
     ├── build_index.py
+    ├── benchmark_chunking.py           # Phase 4 chunking benchmark
+    ├── analyze_retrieval_cutoffs.py    # precision ceiling, per-question cutoff analysis
+    ├── make_architecture_diagram.py    # regenerates architecture-agentic-rag.svg
     └── run_eval.py
 ```
 
