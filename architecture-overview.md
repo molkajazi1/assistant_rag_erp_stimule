@@ -18,7 +18,9 @@ Two fused goals:
 
 ## 2. Architecture diagram
 
-![Architecture of the RAG assistant over simulated ERP exports](architecture.svg)
+![Agentic RAG workflow: indexing, answering a question, observability and evaluation, risk register](architecture-agentic-rag.svg)
+
+Every branch a question can take, and the risk register (R1 to R13), are described in [ARCHITECTURE.md §3](ARCHITECTURE.md#3-pipeline) and [§4d](ARCHITECTURE.md#4d-agentic-rag-the-retrieval-quality-toolbox).
 
 <details>
 <summary>Mermaid version (text, easier to edit)</summary>

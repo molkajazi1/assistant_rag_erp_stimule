@@ -34,6 +34,12 @@ A result without numbers behind it does not satisfy this project's definition of
 
 ## 3. Pipeline
 
+The full workflow, with every branch a question can take (blocked, out of scope, no match, ambiguous, invalid filter, empty or oversized result, insufficient evidence, loop budget, LLM failure, ungrounded answer), observability and evaluation, and the risk register (R1 to R13) with candidate guardrails:
+
+![Agentic RAG workflow: indexing, answering a question, observability and evaluation, risk register](architecture-agentic-rag.svg)
+
+The compact text view of the same pipeline:
+
 ```
 Faker corpus generation (invoices, stock, orders → CSV/JSON)
         │
