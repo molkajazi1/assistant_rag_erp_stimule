@@ -36,8 +36,8 @@ flowchart TD
     subgraph AGENT["LangGraph agent"]
         P["Planner<br/>splits into sub-queries"] --> T{"Tool choice"}
         T --> T1["Hybrid retrieve<br/>RRF fusion dense + sparse"]
-        T --> T2["Structured filter"]
-        T --> T3["Aggregation"]
+        T --> T2["Filtered retrieve<br/>metadata filters, complete set"]
+        T --> T3["Calculator<br/>counts and sums over retrieved records"]
         T1 --> S{"Enough context?"}
         T2 --> S
         T3 --> S
@@ -45,6 +45,7 @@ flowchart TD
     end
 
     D1 --> T1
+    D1 --> T2
     D2 --> T1
     S -- yes --> R["Cross-encoder reranker<br/>chosen by benchmark, or none"]
     R --> G2["Output guardrail<br/>groundedness check"]

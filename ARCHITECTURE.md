@@ -1,6 +1,6 @@
 # Architecture
 
-Status: decisions locked; implementation in progress (Phases 0-4 done, Phase 5 next, see DevRoadmap.md). Sections §4b and §4c were added during implementation. Revisit only if implementation reveals a wrong assumption below — update this file when that happens, don't let it drift out of sync with the code.
+Status: decisions locked; implementation in progress (Phases 0-4 done, POC fast track in progress, see DevRoadmap.md). Sections §4b, §4c and §4d were added during implementation. Revisit only if implementation reveals a wrong assumption below — update this file when that happens, don't let it drift out of sync with the code.
 
 ## 1. Goals recap
 
@@ -16,7 +16,7 @@ A result without numbers behind it does not satisfy this project's definition of
 | Area | Decision | Why |
 |---|---|---|
 | Deployment model | Hybrid: local retrieval, cloud generation | Free/reproducible retrieval side (anyone can clone and run it without a cloud embedding bill); paid API only for the LLM calls that actually need top generation quality (answer synthesis, LLM-as-judge). |
-| Advanced architecture | Agentic RAG | ERP questions are naturally multi-entity / multi-hop ("which customers had late invoices last quarter and what did they order") — a single retrieve-then-generate pass underperforms here. An LLM-driven planner that decomposes into sub-queries and picks tools (structured filter vs. semantic search vs. aggregation) is the right fit. |
+| Advanced architecture | Agentic RAG | ERP questions are naturally multi-entity / multi-hop ("which customers had late invoices last quarter and what did they order") — a single retrieve-then-generate pass underperforms here. An LLM-driven planner that decomposes into sub-queries and picks tools (structured filter vs. semantic search vs. aggregation) is the right fit. *Refined 2026-11-20 (§4d): the tools are retrieval tools (hybrid search with metadata filters, complete filtered retrieval, ID-linked hops, a generic calculator), not hand-written query functions per question type.* |
 | Orchestration | LangGraph | Agentic RAG needs an explicit state machine (plan → retrieve → check sufficiency → re-plan or answer). LangGraph gives that without hiding the control flow the way a fully implicit agent framework would; LangChain components (loaders, retrievers) are used underneath where they save real work, not as a black box. |
 | Corpus / query language | English only | Simplifies embedding model choice (mature English-optimized models) and widens the audience for the portfolio artifact. |
 | Vector store | Chroma | Local, free, persists to disk, and has real metadata filtering — required here because ERP queries are filter-heavy ("invoices for customer X after March"), not pure semantic search. FAISS is a bare index with no filtering/persistence layer; Pinecone adds cost and a network dependency that stops reviewers from just cloning and running the repo. |
@@ -51,9 +51,10 @@ Indexing                                              │
         │                                             │
         ▼                                             │
 Agentic retrieval (LangGraph)                         │
-  plan → {hybrid retrieve (RRF fuse dense+sparse),    │
-          structured filter, aggregate} → sufficiency │
-          check → re-plan or proceed                  │
+  plan → {hybrid retrieve (RRF, metadata filters),    │
+          complete filtered retrieval, ID hops,       │
+          calculator} → sufficiency check (§4d)       │
+          → re-plan or proceed                        │
         │                                             │
         ▼                                             │
 Cross-encoder rerank (model chosen via benchmark, §4a)│
@@ -125,6 +126,42 @@ Users mostly don't type IDs. They say "Warner sticky notes" (brand only partly g
 
 **When it's built:** the golden dataset specifies the behavior now (Phase 3). The agent implements it in Phase 7 (ambiguity detection plus a LangGraph interrupt that pauses for the user's reply), and the eval harness grades both turns in Phase 9.
 
+## 4d. Agentic RAG: the retrieval quality toolbox
+
+*Decided by the project owner on 2026-11-20, during the POC fast track.*
+
+**Direction.** The agent's evidence comes from **retrieval**: it fetches only the parts of the data that concern the question, and Claude answers from them. It does **not** come from a set of hand-written query functions, one per question type. The reason: hand-written functions have to be extended for every new kind of question ("orders cancelled by region", "customers with no order in 6 months"). That doesn't fit an assistant meant for open-ended questions.
+
+**The problem to solve inside RAG.** Pure semantic search has two hard limits, measured in the chunking benchmark:
+- **Conditions:** "stock below threshold" or "due before Oct 31". Embeddings read numbers as text, so every product chunk looks equally related to "running low" (finding 4).
+- **Completeness:** "Q3 payments" needs all 43 invoices, which no top k guarantees (finding 5).
+
+The toolbox below fixes these limits **inside retrieval**, and improves accuracy and reliability overall. Every technique is an ablation: measured on the golden set, alone and combined.
+
+| # | Technique | What it does | Fixes | When |
+|---|---|---|---|---|
+| 1 | **Metadata filtering (self-query retrieval)** | Every chunk carries its record's fields as Chroma metadata: type, status, dates, amounts, stock, threshold, customer and order IDs, and derived flags such as `below_reorder_threshold`. The LLM turns the question into a semantic query plus a metadata filter, and Chroma applies it. The filterable fields come from the schema, not from per-question code. | Conditions, precision | **POC core** (track D) |
+| 2 | **Complete filtered retrieval + a generic calculator** | With a filter, fetch **every** matching chunk, not a top k. Counts and sums over them go through one generic calculation step, because LLMs miscount long lists. | Completeness, aggregation accuracy | **POC core** (track D) |
+| 3 | **Iterative multi-hop retrieval** | Retrieve, read, then retrieve the next hop from what was found: an order chunk leads to the chunks whose metadata says `order_id = ORD-...`. | Multi-hop, chunking issue #3 | **POC core** (track D) |
+| 4 | **Chunk enrichment (contextual retrieval)** | Add context to chunks at indexing time: invoice chunks name their customer, line items carry their order's customer and date (hierarchical already does part of this). | Multi-hop recall, issue #3 | Later: after the POC, with issue #3 |
+| 5 | **Query understanding** | Rewrite and decompose the question before searching: split multi-part questions, normalise amounts ("$12,636.26"), resolve periods ("Q3" to dates), expand synonyms. | Recall, the BM25 tokenizer gap | Later: Phase 7 |
+| 6 | **Reranking + dynamic cutoff** | A cross-encoder rescores candidates. The number kept is chosen per question from the reranker's scores (an oracle per-question cutoff reaches F1 0.47 against 0.30 for the best fixed k). | Precision, wasted context | Later: Phase 6 |
+| 7 | **Sufficiency check (corrective RAG)** | The agent grades whether the retrieved evidence answers the question, and re-plans and re-retrieves if not. This is the locked plan → retrieve → check → re-plan loop. | Reliability | **POC core** (track D) |
+| 8 | **Grounding verification** | Every fact and record ID in the answer must appear in the retrieved evidence; otherwise the answer is flagged or refused. | Hallucination | Later: Phase 8 (output guardrail) |
+| 9 | **Embeddings + hybrid tuning** | Benchmark the embedding model, tune RRF weights, fix BM25 tokenization. | Base recall | Later: Phase 5 |
+
+**Measured modes for the POC evaluation** (filter and aggregation questions):
+
+| Mode | How it works |
+|---|---|
+| **A. Semantic candidates + agent reasoning** | Retrieve every chunk of the matching record type, and the LLM compares and concludes. This is the project owner's proposal, tested as is. |
+| **B. Metadata filter + agent reasoning** | Techniques 1 and 2: Chroma narrows by fields, the LLM reads what remains, and the calculator does the arithmetic. |
+| **C. Exact structured tools (reference)** | The track B functions (`feature/tools` branch, kept unmerged). Not the agent's design: the exact-answer baseline that A and B are scored against. |
+
+Each mode is measured on answer correctness, records missed, tokens and latency. The golden set also gains **fuzzy-wording questions** ("the Norwegian client", "something to sit on at my desk"), where exact names fail and semantic search should succeed, so the report shows what retrieval contributes.
+
+**When data changes**, retrieval needs the index updated, not the code: chunk IDs are record IDs (§4b), so a new or changed record upserts exactly one chunk and its metadata.
+
 ## 5. Project structure
 
 ```
@@ -169,4 +206,5 @@ assistant-rag-erp-simule/
 - ~~Exact golden dataset size and query-type taxonomy~~ **Settled for the seed set (Phase 3):** 20 entries, an equal 5 per type (lookup / filter / aggregation / multi-hop), plus an `ambiguous` flag for clarify-first entries (§4c). The full size (75-150) is set in Phase 9.
 - ~~Whether the BM25 index is rebuilt per chunking-strategy comparison or only for the final chosen strategy~~ **Settled (Phase 4):** rebuilt for every strategy, along with its Chroma collection. It takes seconds at this corpus size, and it keeps the ablation fair.
 - Langfuse self-host (docker-compose) vs. free cloud tier — self-host is more reproducible for reviewers, cloud tier is faster to set up. Default to self-host unless it proves to be friction during setup.
+- Metadata schema for chunks (§4d technique 1): which fields go into Chroma metadata, and which derived flags (e.g. `below_reorder_threshold`) are precomputed at indexing time versus compared by the LLM. Decided in track D, and measured through modes A and B.
 - How the "live" mode refreshes the indexes (§4b): what triggers it (on-demand API endpoint vs. schedule) and how new/changed records are simulated. Decide in Phase 14.

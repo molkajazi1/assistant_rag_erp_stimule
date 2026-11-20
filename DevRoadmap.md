@@ -32,7 +32,7 @@ A step-by-step path from pre-development to a deployed, quantified RAG demo. Thi
 
 ## POC fast track (started 2026-11-20)
 
-**Status:** in progress. The project owner chose to deliver a proof of concept before the remaining benchmarks: a chat UI, a FastAPI service, an agent combining hybrid retrieval with structured filter and aggregation tools, and Claude-written answers with citations, scored on the 20 golden questions.
+**Status:** in progress. The project owner chose to deliver a proof of concept before the remaining benchmarks: a chat UI, a FastAPI service, an **agentic RAG** agent whose evidence comes from retrieval (ARCHITECTURE.md §4d), and Claude-written answers with citations, scored on the 20 golden questions.
 
 The work runs as **parallel Claude Code sessions in git worktrees** (one track, branch and folder each). Plan, rules and briefs are in [docs/poc/](docs/poc/README.md).
 
@@ -41,11 +41,24 @@ The work runs as **parallel Claude Code sessions in git worktrees** (one track, 
   - `api` and `ui` compose services, configurable host ports, a shared model cache;
   - the `answer_query()` contract in `src/erp_rag/agent/pipeline.py`.
 - [ ] Track A, generation: provider abstraction, grounded answer prompt with clarify-first, `scripts/ask.py` (Phase 8 generation, pulled forward).
-- [ ] Track B, structured tools: filters, aggregations, joins and name resolution over the records (Phase 7's tools, pulled forward).
+- [x] Track B, structured tools: filters, aggregations, joins and name resolution over the records (done 2026-11-20: 15 tools, 49 tests, every golden question answerable). **Kept as an unmerged reference branch** (`feature/tools`, pushed): after the agentic RAG decision it's the exact-answer baseline (mode C) for evaluations, not the agent's tools.
 - [ ] Track C, API + UI: FastAPI `/health` and `/query`, Streamlit chat (Phase 14's API and UI, pulled forward).
-- [ ] Track D, integration (after A to C are merged): a LangGraph agent behind `answer_query()`, and a first answer-level eval on the 20 golden questions.
+- [ ] Track D, agentic RAG (after A and C are merged): a LangGraph agent behind `answer_query()` built on the **POC core of the retrieval toolbox** (ARCHITECTURE.md §4d):
+  - technique 1, metadata filtering (chunk metadata in Chroma, the LLM writing the filter);
+  - technique 2, complete filtered retrieval with a generic calculator;
+  - technique 3, iterative multi-hop retrieval;
+  - technique 7, the sufficiency check and re-plan loop.
 
-Phases 5 and 6 (embedding and reranker benchmarks) are deferred until after the POC. The dynamic cutoff from the chunking report belongs to Phase 6.
+  Plus a first answer-level eval on the 20 golden questions and a few new fuzzy-wording ones, comparing modes A (semantic candidates + agent reasoning), B (metadata filter + agent reasoning) and C (track B's exact tools, the reference).
+
+**Retrieval toolbox, after the POC** (each measured as an ablation; ARCHITECTURE.md §4d):
+- 4, chunk enrichment: with chunking issue #3.
+- 5, query understanding: Phase 7.
+- 6, reranking + dynamic cutoff: Phase 6.
+- 8, grounding verification: Phase 8.
+- 9, embeddings + hybrid tuning: Phase 5.
+
+Phases 5 and 6 (embedding and reranker benchmarks) are deferred until after the POC.
 
 ---
 
@@ -229,7 +242,7 @@ Phases 5 and 6 (embedding and reranker benchmarks) are deferred until after the 
 **Goal:** The plan → retrieve → sufficiency-check → re-plan/answer state machine, built to answer the query types drafted in Phase 3 — especially the multi-hop and aggregation ones a single retrieve-then-generate pass can't handle.
 
 **Tasks:**
-- `src/erp_rag/agent/graph.py` — the LangGraph state machine; `nodes.py` — individual node logic (planner, retriever call, sufficiency checker); `tools.py` — the tools the planner can invoke (hybrid retrieve, structured metadata filter, aggregate).
+- `src/erp_rag/agent/graph.py` — the LangGraph state machine; `nodes.py` — individual node logic (planner, retriever call, sufficiency checker); `tools.py` — the tools the planner can invoke (hybrid retrieve, structured metadata filter, aggregate). *(Since 2026-11-20: retrieval-native tools per ARCHITECTURE.md §4d; the POC track D builds the core, and this phase adds query understanding, technique 5.)*
 - Design the tool set by walking through the Phase 3 golden dataset questions one by one — each query type should map cleanly to a tool or tool combination.
 - **Time is an input, not a hidden clock:** the graph's input state carries an explicit `as_of` date, and every time-relative question ("which invoices are overdue?", "orders from last month") is resolved against it. Evaluation passes `CORPUS_REFERENCE_DATE`; the product passes the real current date. Where possible, the filter/aggregation tools derive time-dependent facts (e.g. overdue = unpaid and `due_date < as_of`) instead of trusting a status stored in the chunk text, which goes stale in a live system. See ARCHITECTURE.md §4b.
 - **Entity resolution and clarify-first** (ARCHITECTURE.md §4c): resolve natural references ("Warner sticky notes", "Lee", "the $12,636.26 invoice") to record IDs before retrieving details. When several records match or the request is unclear, reply with a short explanation plus a clarifying question offering at most 3 example options, pause the graph for the user's reply (a LangGraph interrupt), and only then retrieve and answer. The golden entries q004 and q013 are the target behavior.

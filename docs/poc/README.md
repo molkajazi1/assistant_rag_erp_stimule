@@ -1,15 +1,15 @@
 # POC plan: parallel tracks
 
-Goal: a working proof of concept as fast as possible. A question typed in a chat UI goes through a FastAPI service to an agent that uses hybrid retrieval plus structured filter and aggregation tools, and Claude writes an answer citing the records it used. The answers are scored on the 20 golden questions.
+Goal: a working proof of concept as fast as possible. A question typed in a chat UI goes through a FastAPI service to an **agentic RAG** agent, and Claude writes an answer citing the records it used. The agent's evidence comes from retrieval: hybrid search with metadata filters, complete filtered retrieval, multi-hop hops and a sufficiency check (ARCHITECTURE.md §4d). The answers are scored on the 20 golden questions.
 
 The work is split into **three independent tracks**, each in its own git worktree, branch and Claude Code session, then **one integration step** once they're merged.
 
 | Track | Branch | Worktree folder | Owns (only these paths) | Brief |
 |---|---|---|---|---|
 | A. Generation | `feature/generation` | `../rag-erp-generation` | `src/erp_rag/generation/`, `tests/generation/`, `scripts/ask.py` | [generation.md](generation.md) |
-| B. Structured tools | `feature/tools` | `../rag-erp-tools` | `src/erp_rag/agent/tools/`, `tests/agent/tools/` | [tools.md](tools.md) |
+| B. Structured tools: **done, kept as an unmerged reference branch** (the exact-answer baseline for evaluations, ARCHITECTURE.md §4d mode C) | `feature/tools` | `../rag-erp-tools` | `src/erp_rag/agent/tools/`, `tests/agent/tools/` | [tools.md](tools.md) |
 | C. API + UI | `feature/api-ui` | `../rag-erp-api` | `src/erp_rag/api/`, `tests/api/`, `ui/` | [api-ui.md](api-ui.md) |
-| D. Integration (after A, B, C are merged) | `feature/agent` | this folder or a new worktree | `src/erp_rag/agent/` (except `tools/`), `scripts/run_eval.py`, `eval/reports/poc_eval.md` | written when A to C are merged |
+| D. Agentic RAG (after A and C are merged) | `feature/agent` | a new worktree | `src/erp_rag/agent/` (except `pipeline.py`'s signature), chunk metadata in `src/erp_rag/indexing/` and `retrieval/`, `scripts/run_eval.py`, `eval/reports/poc_eval.md` | written when A and C are merged; its design is ARCHITECTURE.md §4d (POC core: techniques 1, 2, 3 and 7) |
 
 Phase 5 and 6 (embedding and reranker benchmarks) are deferred until after the POC. They can run later as another parallel track: they only touch `indexing/`, `retrieval/` and `eval/reports/`.
 
@@ -59,7 +59,7 @@ class Answer(BaseModel):
     needs_clarification: bool
 ```
 
-Today it returns a fixed placeholder answer. The integration step (D) replaces its body with the agent. Track C builds against this signature, and tracks A and B provide the pieces D wires in. If your track needs the contract to change, say so in your PR; don't edit it.
+Today it returns a fixed placeholder answer. The integration step (D) replaces its body with the agentic RAG agent. Track C builds against this signature, and track A provides the generation D wires in. Track B's tools stay on their branch, as the evaluation reference. If your track needs the contract to change, say so in your PR; don't edit it.
 
 ## Running the sessions
 

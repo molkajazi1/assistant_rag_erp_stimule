@@ -15,7 +15,7 @@ Full architecture and the rationale behind every tech choice is in [ARCHITECTURE
 ## Locked decisions (see ARCHITECTURE.md for full rationale)
 
 - **Deployment**: hybrid — local retrieval (free, reproducible), cloud generation (Claude via `langchain-anthropic`).
-- **Advanced architecture**: Agentic RAG via LangGraph (plan → retrieve → sufficiency check → re-plan or answer).
+- **Advanced architecture**: Agentic RAG via LangGraph (plan → retrieve → sufficiency check → re-plan or answer). The agent's evidence comes from retrieval, improved with the toolbox in ARCHITECTURE.md §4d (metadata filtering, complete filtered retrieval, multi-hop hops, sufficiency check first), not from hand-written query functions per question type.
 - **Corpus language**: English only.
 - **Vector store**: Chroma (local, metadata filtering).
 - **Sparse index**: `rank_bm25`, fused with dense via RRF.
@@ -49,7 +49,7 @@ See ARCHITECTURE.md §5 for the full layout. Key paths:
 
 ## Current status
 
-Phases 0 (environment, CI), 1 (synthetic corpus), 2 (chunking: three strategies selectable by name, `loaders.py`), 3 (seed golden dataset: 20 approved, truth-tested questions in `eval/golden_dataset/qa_pairs.jsonl`) and 4 (Chroma + BM25 hybrid retrieval with RRF, Docker stack, chunking benchmark: hierarchical chosen) are complete. Now in progress: the **POC fast track** (DevRoadmap.md, [docs/poc/](docs/poc/README.md)), run as parallel worktree sessions: tracks A (generation), B (structured tools) and C (API + UI), then D (agent integration). Phases 5 and 6 (embedding and reranker benchmarks) are deferred until after the POC. Track sessions stay inside their brief's owned paths. Shared files (dependencies, Docker, docs) change only in the main session. Progress is tracked with Status lines and checkboxes in DevRoadmap.md; open chunking findings are in `eval/reports/chunking_benchmark.md`.
+Phases 0 (environment, CI), 1 (synthetic corpus), 2 (chunking: three strategies selectable by name, `loaders.py`), 3 (seed golden dataset: 20 approved, truth-tested questions in `eval/golden_dataset/qa_pairs.jsonl`) and 4 (Chroma + BM25 hybrid retrieval with RRF, Docker stack, chunking benchmark: hierarchical chosen) are complete. Now in progress: the **POC fast track** (DevRoadmap.md, [docs/poc/](docs/poc/README.md)), run as parallel worktree sessions: tracks A (generation) and C (API + UI), then D (the agentic RAG agent, ARCHITECTURE.md §4d). Track B (structured tools) is done but kept as an unmerged reference branch (`feature/tools`): the exact-answer baseline for evaluations, not the agent's tools. Phases 5 and 6 (embedding and reranker benchmarks) are deferred until after the POC. Track sessions stay inside their brief's owned paths. Shared files (dependencies, Docker, docs) change only in the main session. Progress is tracked with Status lines and checkboxes in DevRoadmap.md; open chunking findings are in `eval/reports/chunking_benchmark.md`.
 
 Golden answers follow the **clarify-first rule** (ARCHITECTURE.md §4c): an ambiguous question gets a short explanation plus a clarifying question with at most 3 example options, then a second turn. Every golden entry must have a verifier in `tests/eval/test_golden_answers.py` that recomputes its answer from the corpus; don't hand-write an expected answer without one. Check git log / project structure for what's actually been built before trusting this note, which can go stale.
 
