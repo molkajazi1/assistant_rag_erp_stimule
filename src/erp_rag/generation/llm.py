@@ -27,6 +27,8 @@ import os
 from abc import ABC, abstractmethod
 from typing import TypeVar
 
+from langchain_core.exceptions import LangChainException
+from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
 from pydantic import BaseModel
 
@@ -58,6 +60,15 @@ class MissingAPIKeyError(RuntimeError):
     """The provider's API key isn't set in the environment."""
 
 
+class ProviderError(RuntimeError):
+    """The provider's API call failed: overloaded model (503/504), rate limit, timeout,
+    refusal, unparseable output. One type for every provider, so callers catch this
+    instead of each SDK's own errors, and bugs in our code still surface as tracebacks."""
+
+
+MAX_ERROR_DETAIL = 300  # characters of the provider's own message kept in ProviderError
+
+
 def require_env(name: str) -> None:
     """Fail early, with the fix in the message, when a provider's API key is missing."""
     if not os.environ.get(name):
@@ -83,7 +94,31 @@ class LLMProvider(ABC):
         """Run one chat completion and return the reply parsed into `output_schema`.
 
         `messages` alternate user/assistant and end with the user turn to answer.
+        Raises `ProviderError` when the API call fails.
         """
+
+    def provider_error(self, error: Exception) -> ProviderError:
+        """Wrap an SDK error with the provider and model, keeping one short line of detail."""
+        detail = " ".join(str(error).split())[:MAX_ERROR_DETAIL]
+        return ProviderError(f"{self.name} ({self.model}) failed: {type(error).__name__}: {detail}")
+
+
+def invoke_structured(
+    provider: LLMProvider,
+    chat: BaseChatModel,
+    sdk_errors: tuple[type[Exception], ...],
+    system: str,
+    messages: list[Turn],
+    output_schema: type[T],
+) -> T:
+    """Native JSON-schema structured output through a LangChain chat model, shared by the
+    LangChain-backed providers. LangChain translates most SDK errors into
+    `LangChainException` subclasses; `sdk_errors` catches the ones it passes through."""
+    structured = chat.with_structured_output(output_schema, method="json_schema")
+    try:
+        return structured.invoke(to_langchain_messages(system, messages))
+    except (LangChainException, *sdk_errors) as error:
+        raise provider.provider_error(error) from error
 
 
 def to_langchain_messages(system: str, messages: list[Turn]) -> list[BaseMessage]:
@@ -106,7 +141,10 @@ class ClaudeProvider(LLMProvider):
     def __init__(self, model: str | None = None, effort: str | None = None) -> None:
         require_env("ANTHROPIC_API_KEY")
         # Imported here so the rest of the package (and its tests) never loads the SDK.
+        from anthropic import AnthropicError
         from langchain_anthropic import ChatAnthropic
+
+        self._sdk_errors: tuple[type[Exception], ...] = (AnthropicError,)
 
         self.model = model or env_or(CLAUDE_MODEL_ENV, DEFAULT_CLAUDE_MODEL)
         self.effort = effort or env_or(CLAUDE_EFFORT_ENV, DEFAULT_CLAUDE_EFFORT)
@@ -119,8 +157,9 @@ class ClaudeProvider(LLMProvider):
         )
 
     def complete(self, system: str, messages: list[Turn], output_schema: type[T]) -> T:
-        structured = self._chat.with_structured_output(output_schema, method="json_schema")
-        return structured.invoke(to_langchain_messages(system, messages))
+        return invoke_structured(
+            self, self._chat, self._sdk_errors, system, messages, output_schema
+        )
 
 
 class GeminiProvider(LLMProvider):
@@ -131,7 +170,10 @@ class GeminiProvider(LLMProvider):
 
     def __init__(self, model: str | None = None) -> None:
         require_env("GOOGLE_API_KEY")
+        from google.genai.errors import APIError
         from langchain_google_genai import ChatGoogleGenerativeAI
+
+        self._sdk_errors: tuple[type[Exception], ...] = (APIError,)
 
         self.model = model or env_or(GEMINI_MODEL_ENV, DEFAULT_GEMINI_MODEL)
         self._chat = ChatGoogleGenerativeAI(
@@ -139,8 +181,9 @@ class GeminiProvider(LLMProvider):
         )
 
     def complete(self, system: str, messages: list[Turn], output_schema: type[T]) -> T:
-        structured = self._chat.with_structured_output(output_schema, method="json_schema")
-        return structured.invoke(to_langchain_messages(system, messages))
+        return invoke_structured(
+            self, self._chat, self._sdk_errors, system, messages, output_schema
+        )
 
 
 LLM_PROVIDERS: dict[str, type[LLMProvider]] = {

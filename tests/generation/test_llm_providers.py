@@ -14,6 +14,7 @@ from erp_rag.generation.llm import (
     ClaudeProvider,
     GeminiProvider,
     MissingAPIKeyError,
+    ProviderError,
     get_provider,
     to_langchain_messages,
 )
@@ -141,3 +142,76 @@ def test_turns_convert_to_langchain_roles():
 
     assert [m.type for m in converted] == ["system", "human", "ai"]
     assert [m.content for m in converted] == ["sys", "a", "b"]
+
+
+class RaisingChat:
+    """Stands in for a LangChain chat model whose API call fails."""
+
+    def __init__(self, error: Exception) -> None:
+        self.error = error
+
+    def with_structured_output(self, schema, method):
+        return self
+
+    def invoke(self, messages):
+        raise self.error
+
+
+def overloaded_gemini_error():
+    from google.genai.errors import ServerError
+
+    return ServerError(
+        504,
+        {
+            "error": {
+                "code": 504,
+                "message": "Deadline expired before operation could complete.",
+                "status": "DEADLINE_EXCEEDED",
+            }
+        },
+    )
+
+
+def anthropic_error():
+    from anthropic import AnthropicError
+
+    return AnthropicError("Overloaded")
+
+
+def langchain_timeout():
+    from langchain_core.exceptions import ModelTimeoutError
+
+    return ModelTimeoutError("Request timed out after 90 s")
+
+
+@pytest.mark.parametrize(
+    ("provider_class", "make_error", "expected"),
+    [
+        (GeminiProvider, overloaded_gemini_error, "504 DEADLINE_EXCEEDED"),
+        (GeminiProvider, langchain_timeout, "timed out"),
+        (ClaudeProvider, anthropic_error, "Overloaded"),
+        (ClaudeProvider, langchain_timeout, "timed out"),
+    ],
+)
+def test_api_failures_become_one_line_provider_errors(
+    fake_key, provider_class, make_error, expected
+):
+    provider = provider_class()
+    provider._chat = RaisingChat(make_error())
+
+    with pytest.raises(ProviderError) as error_info:
+        provider.complete("rules", [Turn(role="user", content="q")], GeneratedAnswer)
+
+    message = str(error_info.value)
+    assert message.startswith(f"{provider.name} ({provider.model}) failed:")
+    assert expected in message
+    assert "\n" not in message
+
+
+@pytest.mark.parametrize("provider_class", [GeminiProvider, ClaudeProvider])
+def test_bugs_are_not_wrapped_as_provider_errors(fake_key, provider_class):
+    provider = provider_class()
+    provider._chat = RaisingChat(KeyError("a bug in our code"))
+
+    with pytest.raises(KeyError):
+        provider.complete("rules", [Turn(role="user", content="q")], GeneratedAnswer)
