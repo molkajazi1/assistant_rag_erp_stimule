@@ -40,9 +40,9 @@ The work runs as **parallel Claude Code sessions in git worktrees** (one track, 
   - POC dependencies (FastAPI, uvicorn, LangGraph, langchain-anthropic, httpx; Streamlit in an optional `ui` group);
   - `api` and `ui` compose services, configurable host ports, a shared model cache;
   - the `answer_query()` contract in `src/erp_rag/agent/pipeline.py`.
-- [ ] Track A, generation: provider abstraction, grounded answer prompt with clarify-first, `scripts/ask.py` (Phase 8 generation, pulled forward). *Since 2026-12-08: a `GeminiProvider` (free tier) is the POC's default provider, next to `ClaudeProvider`; `langchain-google-genai` is added on `main` first.*
+- [x] Track A, generation: provider abstraction, grounded answer prompt with clarify-first, `scripts/ask.py` (Phase 8 generation, pulled forward). *Since 2026-12-08: a `GeminiProvider` (free tier) is the POC's default provider, next to `ClaudeProvider`; `langchain-google-genai` is added on `main` first.* Done 2026-12-08 (PRs #5, #6): native structured output, citations limited to IDs in the evidence, clarify-first in the prompt, a clean error when the provider fails. With Gemini, q001 and q003 are answered correctly with citations; q017 correctly says the customer isn't in the evidence (multi-hop, track D technique 3).
 - [x] Track B, structured tools: filters, aggregations, joins and name resolution over the records (done 2026-11-20: 15 tools, 49 tests, every golden question answerable). **Kept as an unmerged reference branch** (`feature/tools`, pushed): after the agentic RAG decision it's the exact-answer baseline (mode C) for evaluations, not the agent's tools.
-- [ ] Track C, API + UI: FastAPI `/health` and `/query`, Streamlit chat (Phase 14's API and UI, pulled forward).
+- [x] Track C, API + UI: FastAPI `/health` and `/query`, Streamlit chat (Phase 14's API and UI, pulled forward). Done 2026-12-08 (PR #7); it serves the placeholder `answer_query()` until track D replaces it.
 - [ ] Track D, agentic RAG (after A and C are merged): a LangGraph agent behind `answer_query()` built on the **POC core of the retrieval toolbox** (ARCHITECTURE.md §4d):
   - technique 1, metadata filtering (chunk metadata in Chroma, the LLM writing the filter);
   - technique 2, complete filtered retrieval with a generic calculator;

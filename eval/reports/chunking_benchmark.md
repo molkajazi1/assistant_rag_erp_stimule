@@ -182,7 +182,7 @@ From `scripts/analyze_retrieval_cutoffs.py`. F1 combines record precision and re
    - Dense cosine scores of relevant and irrelevant chunks overlap almost entirely (hierarchical: both average 0.684). A threshold that keeps most relevant chunks keeps most irrelevant ones too.
    - RRF scores are no better as a signal: they depend only on rank (the top chunk scores about 1/61 whatever its relevance).
    - So the cutoff needs a better relevance score. That's the cross-encoder reranker (Phase 6), which reads the question and the chunk together, plus the query type the agent identifies (Phase 7).
-9. **Issue #3 shows up in the numbers.** In q019 ("Shawn Arroyo's latest order... how much is the invoice?"), both record strategies retrieve the right order first but never the invoice, because invoice chunks don't name the customer. Multi-hop agent retrieval (Phase 7) or resolving the customer in the invoice template would fix it. That's still an open design decision.
+9. **Issue #3 shows up in the numbers.** In q019 ("Shawn Arroyo's latest order... how much is the invoice?"), both record strategies retrieve the right order first but never the invoice, because invoice chunks don't name the customer. Multi-hop agent retrieval (Phase 7) or resolving the customer in the invoice template would fix it. That's still an open design decision. *Seen end to end on 2026-12-08:* with generation wired to Gemini, q017 ("which customer is the $12,636.26 invoice for") retrieves INV-0059 but neither ORD-0069's customer nor CUST-0033, and the answer correctly says the evidence doesn't contain the customer. Track D's multi-hop retrieval (ARCHITECTURE.md §4d, technique 3) is the planned fix.
 
 ## Retrieval modes, explained
 
