@@ -12,13 +12,31 @@ import argparse
 import sys
 from datetime import date
 
+from erp_rag.agent.pipeline import Answer
 from erp_rag.corpus.schema import CORPUS_REFERENCE_DATE
 from erp_rag.generation.answer import generate_answer
-from erp_rag.generation.llm import LLM_PROVIDERS, MissingAPIKeyError, get_provider
-from erp_rag.generation.prompts import evidence_from_chunks
+from erp_rag.generation.llm import (
+    LLM_PROVIDERS,
+    LLMProvider,
+    MissingAPIKeyError,
+    ProviderError,
+    get_provider,
+)
+from erp_rag.generation.prompts import Evidence, evidence_from_chunks
 
 STRATEGY = "hierarchical"  # the chunking benchmark's choice (eval/reports/chunking_benchmark.md)
 TOP_K = 10
+
+
+def answer_or_exit(
+    question: str, evidence: list[Evidence], as_of: date, provider: LLMProvider
+) -> Answer:
+    """Generate the answer, or exit with one clear line when the provider fails
+    (e.g. a 504 from an overloaded free-tier model) instead of a traceback."""
+    try:
+        return generate_answer(question, evidence, None, as_of, provider)
+    except ProviderError as error:
+        sys.exit(f"Can't answer: {error}. Try again later, or pick another model or provider.")
 
 
 def main() -> None:
@@ -47,7 +65,7 @@ def main() -> None:
             print(f"- {', '.join(item.source_ids)}: {item.text[:120]}")
         print()
 
-    answer = generate_answer(args.question, evidence, None, args.as_of, provider)
+    answer = answer_or_exit(args.question, evidence, args.as_of, provider)
     print(f"Provider: {provider.name} ({provider.model})")
     print(f"Q: {args.question}")
     print(f"A: {answer.text}")
