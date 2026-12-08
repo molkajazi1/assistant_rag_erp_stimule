@@ -11,6 +11,7 @@ Given a question, the conversation so far, and **evidence** (retrieved chunks an
 - `src/erp_rag/generation/llm.py`:
   - an `LLMProvider` base class (Strategy pattern, DevRoadmap code-style note) with one method to complete a chat;
   - `ClaudeProvider`, via `langchain-anthropic` (already installed), reading `ANTHROPIC_API_KEY` from the environment;
+  - **`GeminiProvider` (added 2026-12-08, the POC default):** via `langchain-google-genai`, reading `GOOGLE_API_KEY`. The owner chose Gemini's free tier for the POC; Claude stays implemented for the comparison after it. The dependency is added on `main` first: merge `main` into this branch before writing it. Check Google's current docs for the free-tier model names, default to a strong Flash-class model, configurable by `ERP_RAG_GEMINI_MODEL`. The default provider is configurable by `ERP_RAG_LLM_PROVIDER` (`gemini` by default);
   - a `get_provider(name)` registry, mirroring `CHUNKING_STRATEGIES`.
 
   Leave OpenAI as a documented extension point, not an implementation: `langchain-openai` isn't installed, and adding dependencies is outside this track.
@@ -21,7 +22,7 @@ Given a question, the conversation so far, and **evidence** (retrieved chunks an
   - The **clarify-first rule** (ARCHITECTURE.md §4c): when a name or reference matches several records, give a one-line explanation and a clarifying question with **at most 3 example options**, never the full list unless the user asks for it. Flag it as a clarification, so `Answer.needs_clarification` can be set.
   - Dates are relative to `as_of` (passed in), never the real clock.
 - `src/erp_rag/generation/answer.py`: `generate_answer(question, evidence, history, as_of, provider) -> Answer`, using the `Answer` type from `erp_rag.agent.pipeline`. It should return structured output: the text, the cited IDs (only IDs present in the evidence) and the clarification flag. Choose a robust way to get structured output from Claude; the skill has guidance.
-- `scripts/ask.py`: a manual smoke script, `docker compose run --rm backend python scripts/ask.py "question"`. It uses hybrid retrieval (`build_hybrid_index` with `load_chunks("hierarchical")`, `hybrid_search`, top 10) as the evidence, plus `generate_answer`. It needs the API key and **exits with a clear message if it's missing**. Lookups and simple multi-hop questions only: filter and aggregation need track B's tools.
+- `scripts/ask.py`: a manual smoke script, `docker compose run --rm backend python scripts/ask.py "question"`. It uses hybrid retrieval (`build_hybrid_index` with `load_chunks("hierarchical")`, `hybrid_search`, top 10) as the evidence, plus `generate_answer`. It needs the API key and **exits with a clear message if it's missing**. Lookups and simple multi-hop questions only: filter and aggregation come with track D's filtered retrieval.
 
 ## Tests (`tests/generation/`), all without network calls
 
@@ -31,7 +32,7 @@ Given a question, the conversation so far, and **evidence** (retrieved chunks an
   - the clarification flag set.
 - Prompt-builder tests: evidence and record IDs included, the clarify-first rule and the 3-option limit stated, `as_of` included, history included.
 - Provider registry: unknown name fails loudly.
-- **No test may need `ANTHROPIC_API_KEY`.** CI has none.
+- **No test may need an API key** (`GOOGLE_API_KEY` or `ANTHROPIC_API_KEY`). CI has none.
 
 ## Done when
 

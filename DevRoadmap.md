@@ -32,7 +32,7 @@ A step-by-step path from pre-development to a deployed, quantified RAG demo. Thi
 
 ## POC fast track (started 2026-11-20)
 
-**Status:** in progress. The project owner chose to deliver a proof of concept before the remaining benchmarks: a chat UI, a FastAPI service, an **agentic RAG** agent whose evidence comes from retrieval (ARCHITECTURE.md §4d), and Claude-written answers with citations, scored on the 20 golden questions.
+**Status:** in progress. The project owner chose to deliver a proof of concept before the remaining benchmarks: a chat UI, a FastAPI service, an **agentic RAG** agent whose evidence comes from retrieval (ARCHITECTURE.md §4d), and LLM-written answers with citations (Google Gemini for the POC, decided 2026-12-08), scored on the 20 golden questions.
 
 The work runs as **parallel Claude Code sessions in git worktrees** (one track, branch and folder each). Plan, rules and briefs are in [docs/poc/](docs/poc/README.md).
 
@@ -40,7 +40,7 @@ The work runs as **parallel Claude Code sessions in git worktrees** (one track, 
   - POC dependencies (FastAPI, uvicorn, LangGraph, langchain-anthropic, httpx; Streamlit in an optional `ui` group);
   - `api` and `ui` compose services, configurable host ports, a shared model cache;
   - the `answer_query()` contract in `src/erp_rag/agent/pipeline.py`.
-- [ ] Track A, generation: provider abstraction, grounded answer prompt with clarify-first, `scripts/ask.py` (Phase 8 generation, pulled forward).
+- [ ] Track A, generation: provider abstraction, grounded answer prompt with clarify-first, `scripts/ask.py` (Phase 8 generation, pulled forward). *Since 2026-12-08: a `GeminiProvider` (free tier) is the POC's default provider, next to `ClaudeProvider`; `langchain-google-genai` is added on `main` first.*
 - [x] Track B, structured tools: filters, aggregations, joins and name resolution over the records (done 2026-11-20: 15 tools, 49 tests, every golden question answerable). **Kept as an unmerged reference branch** (`feature/tools`, pushed): after the agentic RAG decision it's the exact-answer baseline (mode C) for evaluations, not the agent's tools.
 - [ ] Track C, API + UI: FastAPI `/health` and `/query`, Streamlit chat (Phase 14's API and UI, pulled forward).
 - [ ] Track D, agentic RAG (after A and C are merged): a LangGraph agent behind `answer_query()` built on the **POC core of the retrieval toolbox** (ARCHITECTURE.md §4d):
@@ -57,6 +57,8 @@ The work runs as **parallel Claude Code sessions in git worktrees** (one track, 
 - 6, reranking + dynamic cutoff: Phase 6.
 - 8, grounding verification: Phase 8.
 - 9, embeddings + hybrid tuning: Phase 5.
+
+**LLM choice, after the POC** (2026-12-08): the POC runs on Gemini's free tier. Then the same eval runs with Claude (and possibly others) to compare answer correctness, latency, tokens and cost per question, and the owner picks the generator from the numbers (`eval/reports/llm_benchmark.md`).
 
 Phases 5 and 6 (embedding and reranker benchmarks) are deferred until after the POC.
 
